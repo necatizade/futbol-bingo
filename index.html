@@ -279,13 +279,13 @@ textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(-
       <li>“Almanya Bundesliga kazandı”: o ligi kazanan kadrodaydı (o sezon kulüpte en az 3 ay). “Almanya Bundesliga Gol Kralı oldu”: o ligde en az bir kez gol kralı oldu, ortak gol krallığı dahil.</li>
       <li>Kupa kareleri: kupayı kazanan kadrodaydı (devre arasından önce gelmiş, finalde hâlâ kulüpte). Şampiyonlar Ligi'ne eski Şampiyon Kulüpler Kupası, UEFA Avrupa Ligi'ne eski UEFA Kupası dahil.</li>
       <li>Yanlış kare hata sayılır ve oyuncu gider. Uygun kare yoksa ya da daha iyi bir oyuncu bekliyorsan pas geç.</li>
-      <li>Puan: oyun sırasında her doğru kare +10. Bitişte puan yeniden hesaplanır: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata). 16 kareyi doldurursan +200 Bingo bonusu. Süre bütçesi destedeki oyuncu başına 10 saniyedir; ne kadar hızlı bitirirsen hız bonusu o kadar büyür.</li>
+      <li>Puan: oyun sırasında her doğru kare +10. Bitişte puan yeniden hesaplanır: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata). 16 kareyi doldurursan +200 Bingo bonusu; jokeri kullanmadan doldurursan +300. Süre bütçesi destedeki oyuncu başına 10 saniyedir; ne kadar hızlı bitirirsen hız bonusu o kadar büyür.</li>
       <li>Joker oyun başına bir kez: oyuncuyu uyduğu tüm boş karelere birden yerleştirir. Uyduğu kare yoksa joker boşa gider.</li>
       <li>Butonların altındaki noktalar desteyi gösterir: yeşil doğru, kırmızı yanlış, gri pas, sarı joker.</li>
       <li>Deste bitmeden 16 kareyi doldurursan Bingo. Günün kartı herkes için aynıdır; Serbest modda istediğin kadar yeni oyun açabilirsin.</li>
       <li>Arkadaşlarla: oda kur, davet linkini paylaş. Odadaki herkes aynı kartı ve aynı desteyi oynar. Sıralamada önce Bingo yapanlar (en kısa sürede bitiren üstte), sonra en çok kare dolduranlar gelir; eşitlikte az hata yapan öndedir.</li>
     </ul>
-    <p>Veri: 5 büyük lig ve Süper Lig kulüplerinde oynamış 390'ı aşkın popüler oyuncunun kariyeri, 23 teknik direktörün kulüp görevleri; lig ve kupa şampiyonlukları 1985-86'dan (Premier Lig 1992-93'ten) 2025-26'ya, Dünya Kupası 2026 dahil. Aralık 2026 itibarıyla derlendi. Kulüp ve UEFA turnuva logoları: <a href="https://www.footylogos.com/">FootyLogos.com</a>; logolar ve kupa görselleri sahiplerine aittir.</p>
+    <p>Veri: 5 büyük lig ve Süper Lig kulüplerinde oynamış 440'ı aşkın popüler oyuncunun kariyeri, 23 teknik direktörün kulüp görevleri; lig ve kupa şampiyonlukları 1985-86'dan (Premier Lig 1992-93'ten) 2025-26'ya, Dünya Kupası 2026 dahil. Aralık 2026 itibarıyla derlendi. Kulüp ve UEFA turnuva logoları: <a href="https://www.footylogos.com/">FootyLogos.com</a>; logolar ve kupa görselleri sahiplerine aittir.</p>
     <div class="row"><button class="btn main" id="helpClose">Başla</button></div>
   </div>
 </div>
@@ -498,12 +498,12 @@ const CLUBS = {
   AVL:["Aston Villa","ENG"], BLB:["Blackburn Rovers","ENG"], BOL:["Bolton","ENG"], MID:["Middlesbrough","ENG"],
   STK:["Stoke City","ENG"], FUL:["Fulham","ENG"], CRY:["Crystal Palace","ENG"], NOR:["Norwich City","ENG"],
   WBA:["West Bromwich","ENG"], LEE:["Leeds United","ENG"], BRE:["Brentford","ENG"], WOL:["Wolverhampton","ENG"],
-  BHA:["Brighton","ENG"], SWA:["Swansea City","ENG"], QPR:["Queens Park Rangers","ENG"], SUN:["Sunderland","ENG"],
+  BHA:["Brighton","ENG"], SWA:["Swansea City","ENG"], QPR:["Queens Park Rangers","ENG"], SUN:["Sunderland","ENG"], HUD:["Huddersfield Town","ENG"], BOU:["Bournemouth","ENG"],
   BRN:["Burnley","ENG"], WAT:["Watford","ENG"],
   WOB:["Wolfsburg","GER"], BMG:["M'gladbach","GER"], VFB:["Stuttgart","GER"], HSV:["Hamburg","GER"],
   SGE:["Eintracht Frankfurt","GER"], TSG:["Hoffenheim","GER"], M05:["Mainz","GER"], KOE:["Köln","GER"],
   RBL:["RB Leipzig","GER"], SVW:["Werder Bremen","GER"], FCN:["Nürnberg","GER"], UNB:["Union Berlin","GER"],
-  SCF:["Freiburg","GER"], D98:["Darmstadt","GER"], HER:["Hertha Berlin","GER"], H96:["Hannover 96","GER"],
+  SCF:["Freiburg","GER"], D98:["Darmstadt","GER"], HER:["Hertha Berlin","GER"], H96:["Hannover 96","GER"], FCI:["Ingolstadt","GER"],
   F95:["Fortuna Düsseldorf","GER"],
   LAZ:["Lazio","ITA"], FIO:["Fiorentina","ITA"], ATA:["Atalanta","ITA"], PAR:["Parma","ITA"],
   SAM:["Sampdoria","ITA"], UDI:["Udinese","ITA"], PAL:["Palermo","ITA"], TOR:["Torino","ITA"],
@@ -519,9 +519,9 @@ const CLUBS = {
   ADS:["Adana Demirspor","TUR"], GAZ:["Gaziantepspor","TUR"], KAR:["Fatih Karagümrük","TUR"],
   ANK:["Ankaragücü","TUR"], MAN:["Manisaspor","TUR"], KON:["Konyaspor","TUR"], SAK:["Sakaryaspor","TUR"],
   BUR:["Bursaspor","TUR"], DEP:["Deportivo La Coruña","ESP"], FCK:["Kaiserslautern","GER"],
-  EIB:["Eibar","ESP"], GET:["Getafe","ESP"], OSA:["Osasuna","ESP"], HAT:["Hatayspor","TUR"],
+  EIB:["Eibar","ESP"], GET:["Getafe","ESP"], OSA:["Osasuna","ESP"], LEV:["Levante","ESP"], CLE:["Clermont","FRA"], LEH:["Le Havre","FRA"], HAT:["Hatayspor","TUR"],
   GEB:["Gençlerbirliği","TUR"], KOC:["Kocaelispor","TUR"], SIV:["Sivasspor","TUR"], RIZ:["Çaykur Rizespor","TUR"],
-  KAY:["Kayserispor","TUR"],
+  KAY:["Kayserispor","TUR"], EYP:["Eyüpspor","TUR"], GOZ:["Göztepe","TUR"], SMS:["Samsunspor","TUR"],
   POR:["Porto","OTH"], BEN:["Benfica","OTH"], SPO:["Sporting CP","OTH"], AJA:["Ajax","OTH"],
   FEY:["Feyenoord","OTH"], HIL:["Al-Hilal","OTH"], NAS:["Al-Nassr","OTH"], OLY:["Olympiacos","OTH"]
 };
@@ -545,7 +545,8 @@ const NATIONS = {
   BG:["Bulgaristan","🇧🇬"], DZ:["Cezayir","🇩🇿"], HU:["Macaristan","🇭🇺"], SI:["Slovenya","🇸🇮"],
   EC:["Ekvador","🇪🇨"], AM:["Ermenistan","🇦🇲"], MX:["Meksika","🇲🇽"], CA:["Kanada","🇨🇦"],
   GR:["Yunanistan","🇬🇷"], UZ:["Özbekistan","🇺🇿"], AL:["Arnavutluk","🇦🇱"], XK:["Kosova","🇽🇰"],
-  TG:["Togo","🇹🇬"]
+  TG:["Togo","🇹🇬"], MK:["Kuzey Makedonya","🇲🇰"], CD:["Kongo DC","🇨🇩"], ME:["Karadağ","🇲🇪"],
+  CH:["İsviçre","🇨🇭"], GN:["Gine","🇬🇳"], TD:["Çad","🇹🇩"], TN:["Tunus","🇹🇳"]
 };
 
 // Teknik direktörler: kulüp görevleri (milli takımlar dahil değil)
@@ -589,7 +590,6 @@ const PLAYERS = [
   ["Burak Yılmaz","TR","F","BJK 2006-01 2007-07|TS 2010-07 2012-07|GS 2012-07 2015-02|TS 2017-01 2019-01|BJK 2019-01 2020-08|LIL 2020-08 2022-07"],
   ["Arda Turan","TR","OS","GS 2005-01 2011-08|ATM 2011-08 2015-07|FCB 2015-07 2018-01|IBFK 2018-01 2020-06|GS 2020-08 2022-06"],
   ["Emre Belözoğlu","TR","OS","GS 1996-07 2001-07|INT 2001-07 2005-07|NEW 2005-07 2008-07|FB 2008-07 2012-07|ATM 2012-07 2013-01|FB 2013-01 2015-07|IBFK 2015-07 2019-07|FB 2019-07 2020-08"],
-  ["Hakan Şükür","TR","F","GS 1992-07 1995-07|TOR 1995-07 1995-11|GS 1995-11 2000-07|INT 2000-07 2001-12|PAR 2001-12 2002-07|BLB 2002-07 2003-07|GS 2003-07 2008-07"],
   ["Nihat Kahveci","TR","F","BJK 1997-07 2002-07|RSO 2002-07 2006-07|VIL 2006-07 2009-07|BJK 2009-07 2010-07"],
   ["Rüştü Reçber","TR","K","FB 1994-07 2003-07|FCB 2003-07 2004-01|FB 2004-01 2006-07|BJK 2006-07 2012-07"],
   ["Tuncay Şanlı","TR","F","SAK 2000-07 2002-07|FB 2002-07 2007-07|MID 2007-07 2009-08|STK 2009-08 2010-07|WOB 2010-07 2011-01|BOL 2011-01 2011-07"],
@@ -1018,7 +1018,58 @@ const PLAYERS = [
   ["Krzysztof Piątek","PL","F","GEN 2018-07 2019-01|MIL 2019-01 2020-01|HER 2020-01 2022-01|FIO 2022-01 2022-07|SAL 2022-09 2023-07|IBFK 2023-07 2025-07"],
   ["Eldor Shomurodov","UZ","F","GEN 2020-10 2021-08|ROM 2021-08 2023-01|SPE 2023-01 2023-07|CAG 2023-07 2024-07|ROM 2024-07 2025-07|IBFK 2025-07"],
   ["Mehmet Topal","TR","OS","GS 2007-07 2010-07|VAL 2010-07 2012-07|FB 2012-07 2018-07|IBFK 2018-07 2020-07"],
-  ["Alexander Sørloth","NO","F","CRY 2018-01 2019-07|TS 2019-07 2020-08|RBL 2020-09 2021-08|RSO 2021-08 2023-07|VIL 2023-07 2024-08|ATM 2024-08"]
+  ["Alexander Sørloth","NO","F","CRY 2018-01 2019-07|TS 2019-07 2020-08|RBL 2020-09 2021-08|RSO 2021-08 2023-07|VIL 2023-07 2024-08|ATM 2024-08"],
+  // ---- Aralık 2026 eklemesi C: Süper Lig'in güncel ve yakın tarihli oyuncuları ----
+  ["Davie Selke","DE","F","SVW 2013-07 2015-07|RBL 2015-07 2017-07|HER 2017-07 2020-01|SVW 2020-01 2021-07|HER 2021-07 2022-01|KOE 2022-01 2024-07|HSV 2024-07 2025-07|IBFK 2025-09"],
+  ["Abbosbek Fayzullaev","UZ","OS","IBFK 2025-01"],
+  ["Yusuf Sarı","TR","OS","TS 2017-07 2021-07|ADS 2021-07 2023-07|IBFK 2023-08"],
+  ["Olivier Kemen","CM","OS","KAY 2021-08 2023-07|IBFK 2023-07"],
+  ["Bertuğ Yıldırım","TR","F","HAT 2021-07 2024-01|REN 2024-01 2025-08|IBFK 2025-08"],
+  ["Andreas Skov Olsen","DK","F","BLG 2019-08 2022-01|WOB 2025-02 2026-08|IBFK 2026-08"],
+  ["Volkan Babacan","TR","K","IBFK 2013-07"],
+  ["Ianis Hagi","RO","OS","FIO 2016-08 2018-01|ALA 2023-08 2024-07|ALN 2025-07"],
+  ["Hwang Ui-jo","KR","F","BOR 2019-08 2022-08|OLY 2022-08 2023-01|ALN 2024-08"],
+  ["Fidan Aliti","XK","D","ALN 2022-08"],
+  ["Florent Hadergjonaj","XK","D","FCI 2016-07 2017-08|HUD 2017-08 2020-08|KAS 2020-08 2022-07|ALN 2022-07"],
+  ["Juan","BR","F","GOZ 2024-07"],
+  ["Romulo","BR","F","GOZ 2024-02 2025-07|RBL 2025-07"],
+  ["Marius Mouandilmadji","TD","F","SMS 2023-07"],
+  ["Tanguy Coulibaly","FR","OS","VFB 2019-07 2024-07|SMS 2025-08"],
+  ["Emre Kılınç","TR","OS","SIV 2017-07 2020-08|GS 2020-08 2022-07|SMS 2023-07"],
+  ["Mohamed Bayo","GN","F","CLE 2021-07 2022-07|LIL 2022-07 2023-08|LEH 2023-08 2024-07|GAZ 2024-08 2026-07|SMS 2026-07"],
+  ["Haris Hajradinović","BA","OS","KAS 2020-08"],
+  ["Mortadha Ben Ouanes","TN","D","KAS 2021-08"],
+  ["Kerem Demirbay","DE","OS","TSG 2016-07 2019-07|B04 2019-07 2023-07|GS 2023-07 2025-07|KAS 2025-08"],
+  ["Marko Jevtović","RS","OS","BUR 2016-07 2019-07|KON 2019-07"],
+  ["Enis Bardhi","MK","OS","LEV 2017-07 2022-07|TS 2022-07 2024-01|KON 2025-07"],
+  ["Deniz Türüç","TR","OS","KAY 2016-07 2018-07|FB 2018-07 2020-08|IBFK 2020-08 2025-07|KON 2025-07"],
+  ["Jackson Muleka","CD","F","KAS 2021-08 2022-07|BJK 2022-07 2024-07|KON 2025-07"],
+  ["Valentin Mihăilă","RO","F","PAR 2021-01 2025-07|RIZ 2025-07"],
+  ["Yahia Fofana","CI","K","ANG 2022-07 2025-07|RIZ 2025-07"],
+  ["Ahmed Kutucu","TR","F","S04 2018-07 2021-07|IBFK 2021-08 2023-07|EYP 2023-07 2025-08|GS 2025-08 2026-08|RIZ 2026-08"],
+  ["Alexandru Maxim","RO","OS","VFB 2013-01 2017-07|M05 2017-07 2019-08|GAZ 2019-08"],
+  ["Emre Akbaba","TR","OS","ALN 2016-07 2018-07|GS 2018-07 2022-07|ADS 2022-07 2024-07|EYP 2024-07"],
+  ["Bruno Petković","HR","F","BLG 2016-07 2018-07|KOC 2025-08"],
+  ["M'Baye Niang","SN","F","MIL 2012-07 2014-01|MTP 2014-01 2014-07|MIL 2014-07 2015-01|GEN 2015-01 2015-07|MIL 2015-07 2017-01|TOR 2017-08 2018-07|REN 2018-07 2021-01|BOR 2021-08 2022-07|AUX 2023-01 2023-07|GEB 2025-08"],
+  ["Fabio Borini","IT","F","CHE 2009-07 2011-01|ROM 2011-08 2012-07|LIV 2012-08 2013-08|SUN 2013-08 2014-07|LIV 2014-07 2015-08|SUN 2015-08 2017-07|MIL 2017-07 2020-01|VER 2020-01 2021-07|KAR 2021-08 2023-07"],
+  ["Max Gradel","CI","OS","STE 2011-07 2015-07|BOU 2015-07 2017-07|TFC 2017-07 2019-09|SIV 2019-09 2023-07"],
+  ["Papiss Cissé","SN","F","SCF 2010-01 2012-01|NEW 2012-01 2016-07|ALN 2018-07 2020-07"],
+  ["Gökhan İnler","CH","OS","UDI 2007-07 2011-07|NAP 2011-07 2015-08|LEI 2015-08 2016-07|BJK 2016-07 2017-08|IBFK 2017-08 2019-07"],
+  ["Anthony Nwakaeme","NG","OS","TS 2018-07 2022-07|TS 2023-01 2025-07"],
+  ["Trezeguet","EG","OS","KAS 2017-01 2019-07|AVL 2019-07 2022-08|TS 2022-08 2023-09"],
+  ["Abdülkadir Ömür","TR","OS","TS 2016-07 2024-01"],
+  ["Okay Yokuşlu","TR","OS","KAY 2013-07 2016-07|TS 2016-07 2019-07|CEL 2019-07 2023-07|TS 2023-07 2025-07"],
+  ["Stefan Savić","ME","D","MCI 2011-07 2012-08|FIO 2012-08 2015-07|ATM 2015-07 2024-08|TS 2024-08"],
+  ["Joshua King","NO","F","BOU 2015-07 2021-02|EVE 2021-02 2021-07|WAT 2021-07 2022-07|FB 2022-07 2023-07|TFC 2023-07 2024-07"],
+  ["Serdar Aziz","TR","D","BUR 2011-07 2015-08|GS 2015-08 2018-07|FB 2018-07 2023-07"],
+  ["Romain Saïss","MA","D","ANG 2015-07 2016-08|WOL 2016-08 2022-07|BJK 2022-07 2023-02"],
+  ["Gabriel Paulista","BR","D","VIL 2013-07 2015-01|ARS 2015-01 2017-08|VAL 2017-08 2024-01|ATM 2024-01 2024-07|BJK 2024-07 2025-07"],
+  ["Mason Greenwood","EN","F","MUN 2019-01 2023-08|GET 2023-09 2024-07|OM 2024-07 2026-07|FB 2026-07"],
+  ["Leandro Trossard","BE","F","BHA 2019-07 2023-01|ARS 2023-01 2026-07|BJK 2026-07"],
+  ["Wilfred Ndidi","NG","OS","LEI 2017-01 2025-07|BJK 2025-07"],
+  ["Nélson Semedo","PT","D","BEN 2015-07 2017-07|FCB 2017-07 2020-09|WOL 2020-09 2025-07|FB 2025-07"],
+  ["Wilfried Singo","CI","D","TOR 2019-07 2023-08|ASM 2023-08 2025-08|GS 2025-08"],
+  ["Edson Álvarez","MX","OS","AJA 2019-07 2023-08|WHU 2023-08 2025-09|FB 2025-09"]
 ];
 
 
@@ -1062,7 +1113,7 @@ const HONOURS = {
     ITA:["Diego Maradona","Gabriel Batistuta","Andriy Shevchenko","Francesco Totti","Alessandro Del Piero","Zlatan Ibrahimović","Edinson Cavani","Ciro Immobile","Mauro Icardi","Gonzalo Higuaín","Edin Džeko","Cristiano Ronaldo","Victor Osimhen","Lautaro Martínez","Luca Toni"],
     GER:["Edin Džeko","Mario Gómez","Robert Lewandowski","Pierre-Emerick Aubameyang","Christopher Nkunku","Harry Kane","Miroslav Klose","Luca Toni"],
     FRA:["Karim Benzema","Olivier Giroud","Zlatan Ibrahimović","Alexandre Lacazette","Edinson Cavani","Kylian Mbappé","Ousmane Dembélé","Moussa Sow"],
-    TUR:["Hakan Şükür","Burak Yılmaz","Alex de Souza","Mario Gómez","Demba Ba","Mauro Icardi","Victor Osimhen","Milan Baroš","Bafétimbi Gomis","Mbaye Diagne","Alexander Sørloth","Enner Valencia","Paul Onuachu","Eldor Shomurodov"]
+    TUR:["Burak Yılmaz","Alex de Souza","Mario Gómez","Demba Ba","Mauro Icardi","Victor Osimhen","Milan Baroš","Bafétimbi Gomis","Mbaye Diagne","Alexander Sørloth","Enner Valencia","Paul Onuachu","Eldor Shomurodov"]
   },
   // Elle düzeltmeler: kupada oynama hakkı yoktu / kadroda değildi
   fix: {"Ronaldo Nazário":{del:["k:ucl"]}, "Romelu Lukaku":{del:["k:ucl"]}, "Demba Ba":{del:["k:uel"]}}
@@ -1205,17 +1256,17 @@ if (typeof module !== "undefined") module.exports = {CLUBS, LEAGUES, NATIONS, CO
     const clubsTR = byType("club").filter(c => ["GS", "FB", "BJK", "TS"].includes(c.key));
     const clubsOther = byType("club").filter(c => !["GS", "FB", "BJK", "TS"].includes(c.key));
     for (let attempt = 0; attempt < 400; attempt++) {
-      const nCoach = 3 + Math.floor(r() * 2);      // 3-4
-      const nNation = 2;                           // 2
+      const nCoach = 1;                            // kart başına en fazla 1 teknik direktör
+      const nNation = 2 + Math.floor(r() * 2);     // 2-3 (Türkiye hariç)
       const nTitle = 1 + Math.floor(r() * 2);      // 1-2 lig şampiyonluğu
       const nScorer = 1;                           // 1 gol krallığı
       const nCup = 1 + Math.floor(r() * 2);        // 1-2 kupa
       const nLeague = Math.floor(r() * 2);         // 0-1 ligde oynadı
-      const nClub = 16 - nCoach - nNation - nTitle - nScorer - nCup - nLeague; // 4-8
+      const nClub = 16 - nCoach - nNation - nTitle - nScorer - nCup - nLeague; // 6-10
       const nTR = 1 + Math.floor(r() * 2);         // 1-2 Türk kulübü
       const chosen = [
         ...pick(clubsTR, nTR, r), ...pick(clubsOther, nClub - nTR, r),
-        ...pick(byType("coach"), nCoach, r), ...pick(byType("nation"), nNation, r),
+        ...pick(byType("coach"), nCoach, r), ...pick(byType("nation").filter(c => c.key !== "TR"), nNation, r),
         ...pick(byType("title"), nTitle, r), ...pick(byType("scorer"), nScorer, r),
         ...pickW(byType("cup"), nCup, r, c => CUP_W[c.key] || 1), ...pick(byType("league"), nLeague, r)
       ].map(c => c.id);
@@ -1284,7 +1335,9 @@ const FLAG = {
   UY: hs(0,30,"#fff") + [1,3,5,7].map(k => hs(k*30/9,30/9,"#0038a8")).join("") + '<rect width="13.4" height="16.7" fill="#fff"/><circle cx="6.7" cy="8.3" r="3.2" fill="#fcd116" stroke="#7b3f00" stroke-width=".5"/>',
   HR: hs(0,10,"#ff0000") + hs(10,10,"#fff") + hs(20,10,"#171796") + '<path d="M9.6 8.1h10.8v8.9q0 5-5.4 6.4q-5.4-1.4-5.4-6.4z" fill="#fff" stroke="#ff0000" stroke-width=".7"/><g fill="#ff0000"><rect x="10" y="8.5" width="2" height="2"/><rect x="14" y="8.5" width="2" height="2"/><rect x="18" y="8.5" width="2" height="2"/><rect x="12" y="10.5" width="2" height="2"/><rect x="16" y="10.5" width="2" height="2"/><rect x="10" y="12.5" width="2" height="2"/><rect x="14" y="12.5" width="2" height="2"/><rect x="18" y="12.5" width="2" height="2"/><rect x="12" y="14.5" width="2" height="2"/><rect x="16" y="14.5" width="2" height="2"/><rect x="10" y="16.5" width="2" height="2"/><rect x="14" y="16.5" width="2" height="2"/><rect x="18" y="16.5" width="2" height="2"/><rect x="12" y="18.5" width="2" height="2"/><rect x="16" y="18.5" width="2" height="2"/><rect x="14" y="20.5" width="2" height="1.6"/></g>',
   MA: hs(0,30,"#c1272d") + '<polygon points="15.00,9.40 18.64,20.62 9.10,13.68 20.90,13.68 11.36,20.62" fill="none" stroke="#006233" stroke-width="1.2" stroke-linejoin="miter"/>',
-  SN: vs(0,10,"#00853f") + vs(10,10,"#fdef42") + vs(20,10,"#e31b23") + '<polygon points="15.00,11.20 16.00,14.02 18.99,14.10 16.62,15.93 17.47,18.80 15.00,17.10 12.53,18.80 13.38,15.93 11.01,14.10 14.00,14.02" fill="#00853f"/>'
+  SN: vs(0,10,"#00853f") + vs(10,10,"#fdef42") + vs(20,10,"#e31b23") + '<polygon points="15.00,11.20 16.00,14.02 18.99,14.10 16.62,15.93 17.47,18.80 15.00,17.10 12.53,18.80 13.38,15.93 11.01,14.10 14.00,14.02" fill="#00853f"/>',
+  CI: vs(0,10,"#f77f00") + vs(10,10,"#fff") + vs(20,10,"#009e60"),
+  RS: hs(0,10,"#c6363c") + hs(10,10,"#0c4076") + hs(20,10,"#fff") + '<path d="M6.2 8.6h6.6v6.4q0 3.6-3.3 4.6q-3.3-1-3.3-4.6z" fill="#c6363c" stroke="#f6c330" stroke-width=".7"/><path d="M9.5 9.8v8.6M7 13.2h5" stroke="#fff" stroke-width="1.3"/>'
 };
 const flagHTML = (code, badge) => (FLAG[code]
   ? `<span class="ico flag" aria-hidden="true"><svg viewBox="0 0 30 30">${FLAG[code]}</svg>`
@@ -1401,15 +1454,16 @@ function save() {
 }
 const cur = () => S.pos < S.deck.length ? G.players[S.deck[S.pos]] : null;
 // ---- Puan (futbolquiz.com tek kişilik Futbol Bingo formülü) ----
-// Oyun sırasında: her doğru kare +10. Bitişte: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata), 16/16 ise +200.
+// Oyun sırasında: her doğru kare +10. Bitişte: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata), 16/16 ise +200 (joker kullanılmadıysa +300).
 // Süre bütçesi: destedeki oyuncu × 10 sn; kalan = bütçe − geçen süre (en az 0).
-const P = {live: 10, base: 70, speed: 30, wrong: 15, mult: 1.2, bingo: 200};
+const P = {live: 10, base: 70, speed: 30, wrong: 15, mult: 1.2, bingo: 200, bingoNoJoker: 300};
 const nF = x => Number(x).toLocaleString("tr-TR");
 function calcScore(st) {
   const c = Object.keys(st.filled).length, w = st.mis || 0, t = st.deck.length * 10, n = Math.floor((st.el || 0) / 1000), r = Math.max(0, t - n);
   const base = c * P.base, speed = c * r / t * P.speed, pen = w * P.wrong;
   const raw = Math.max(0, Math.round((base + speed - pen) * P.mult)), full = c >= 16;
-  return {c, w, t, n, r, base, speed, pen, raw, full, total: raw + (full ? P.bingo : 0)};
+  const bonus = full ? (st.joker ? P.bingoNoJoker : P.bingo) : 0;
+  return {c, w, t, n, r, base, speed, pen, raw, full, bonus, total: raw + bonus};
 }
 const shownScore = () => S.over ? calcScore(S).total : Object.keys(S.filled).length * P.live;
 const freeCells = () => S.cells.map((c, i) => i).filter(i => S.filled[i] === undefined);
@@ -1791,7 +1845,7 @@ function showEnd() {
   const sc = calcScore(S);
   $("endT").textContent = nF(sc.total) + " puan";
   const head = room ? `Oda · Tur ${S.r}` : S.mode === "daily" ? `Günün kartı · ${trDate(S.dk)}` : "Serbest";
-  $("endS").textContent = head + ` · ${won ? "Bingo! 16/16" : n + "/16 kare"} · ${S.mis} hata · ${S.pass} pas` + (S.to ? ` (${S.to} süre doldu)` : "") + (FEAT.hint ? ` · ${S.hint} ipucu` : "") + (S.joker ? " · joker kullanılmadı" : "");
+  $("endS").textContent = head + ` · ${won ? (S.joker ? "Jokersiz Bingo! 16/16" : "Bingo! 16/16") : n + "/16 kare"} · ${S.mis} hata · ${S.pass} pas` + (S.to ? ` (${S.to} süre doldu)` : "") + (FEAT.hint ? ` · ${S.hint} ipucu` : "") + (S.joker && !won ? " · joker kullanılmadı" : "");
   $("endE").textContent = emojiGrid();
   const st = store.stats;
   const avg = S.rc ? (S.rt / S.rc / 1000).toLocaleString("tr-TR", {maximumFractionDigits: 1}) + " sn" : "-";
