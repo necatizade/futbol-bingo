@@ -164,6 +164,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="rnote" id="roomNote"></p>
       <ol class="ranks" id="ranks" aria-label="Sıralama"></ol>
       <div id="totBox" hidden><p class="rnote"><b>Toplam skor</b></p><ol class="ranks tot" id="totRanks" aria-label="Toplam skor"></ol></div>
+      <p class="rdyNote" id="roomRdy" hidden></p>
       <div class="row"><button id="roomStart" class="btn main">Turu başlat</button><button id="roomLeave" class="btn">Odadan çık</button></div>
     </div>
   </section>
@@ -252,6 +253,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.go{background:linear-gradient(180deg,#b4ea66,#8fd13f);color:#10230a;box-shadow:0 2px 10px rgba(120,190,40,.35),inset 0 -2px 0 rgba(0,0,0,.08)}
 .btn.go:hover{filter:brightness(1.05)}.btn.go:active{transform:translateY(1px)}
 .btn.go:focus-visible{outline:3px solid light-dark(#2f7d16,#c3f27a);outline-offset:2px}
+.btn.rdy,.btn.go.rdy{background:light-dark(#e6f7d3,#1f3a12);color:light-dark(#1d5a0c,#c3f27a);box-shadow:inset 0 0 0 2px light-dark(#5cae2e,#8fd13f)}
+.btn.rdy::before{content:"✓ ";font-weight:800}
+.rdyNote{margin:8px 0 0;font-size:14px;color:var(--mute);text-align:center}
 textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--tile);color:var(--ink);display:none}
 </style>
 <div class="ov" id="endOv" role="dialog" aria-modal="true" aria-labelledby="endT">
@@ -264,6 +268,7 @@ textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(-
     <div id="endRank" hidden><p><b>Bu turun sıralaması</b></p><ol class="ranks" id="endRanks"></ol><div id="endTotBox" hidden><p><b>Toplam skor</b></p><ol class="ranks tot" id="endTot"></ol></div></div>
     <div id="endMiss"></div>
     <textarea class="share" id="shareTxt" rows="7" readonly aria-label="Paylaşım metni"></textarea>
+    <p class="rdyNote" id="endRdy" hidden aria-live="polite"></p>
     <div class="row">
       <button class="btn go" id="againBtn">Yeni Oyun</button>
       <button class="btn" id="closeBtn">Kartı incele</button>
@@ -959,8 +964,8 @@ const PLAYERS = [
   ["Raul Meireles","PT","OS","POR 2004-07 2010-08|LIV 2010-08 2011-08|CHE 2011-08 2012-09|FB 2012-09 2016-07"],
   ["Roberto Soldado","ES","F","RMA 2005-07 2006-07|OSA 2006-07 2007-07|RMA 2007-07 2008-07|GET 2008-07 2010-07|VAL 2010-07 2013-08|TOT 2013-08 2015-08|VIL 2015-08 2017-08|FB 2017-08 2019-01"],
   ["Bafétimbi Gomis","FR","F","STE 2004-07 2009-07|OL 2009-07 2014-07|SWA 2014-07 2016-08|OM 2016-08 2017-07|GS 2017-07 2018-08|HIL 2018-08 2022-02|GS 2022-02 2023-08"],
-  ["Moussa Sow","SN","F","REN 2004-07 2010-07|LIL 2010-07 2012-01|FB 2012-01 2015-07"],
-  ["Milan Baroš","CZ","F","LIV 2002-01 2005-08|AVL 2005-08 2007-01|OL 2007-01 2008-01|GS 2008-07 2013-01"],
+  ["Moussa Sow","SN","F","REN 2004-07 2010-07|LIL 2010-07 2012-01|FB 2012-01 2015-07|FB 2016-08 2017-07|BUR 2018-01 2018-07|GAZ 2019-01 2019-07"],
+  ["Milan Baroš","CZ","F","LIV 2002-01 2005-08|AVL 2005-08 2007-01|OL 2007-01 2008-01|GS 2008-07 2013-01|ANT 2013-07 2014-07"],
   ["Emmanuel Eboué","CI","D","ARS 2005-01 2011-08|GS 2011-08 2015-01"],
   ["Kevin-Prince Boateng","GH","OS","HER 2005-07 2007-07|TOT 2007-07 2009-01|BVB 2009-01 2009-07|MIL 2010-08 2013-08|S04 2013-08 2016-01|MIL 2016-01 2016-07|SGE 2017-08 2018-08|SAS 2018-08 2019-01|FCB 2019-01 2019-07|FIO 2019-08 2020-01|BJK 2020-01 2020-07|HER 2021-07 2023-07"],
   ["Ryan Babel","NL","F","AJA 2004-07 2007-07|LIV 2007-07 2011-01|TSG 2011-01 2012-08|AJA 2012-08 2013-07|KAS 2013-07 2014-08|DEP 2016-01 2016-07|BJK 2017-01 2019-01|FUL 2019-01 2019-07|GS 2019-07 2020-01|AJA 2020-01 2020-07|GS 2020-07 2021-07"],
@@ -969,46 +974,46 @@ const PLAYERS = [
   ["Ederson","BR","K","BEN 2015-07 2017-07|MCI 2017-07 2025-09|FB 2025-09"],
 
   // ---- Aralık 2026 eklemesi B: Süper Lig'in yakın tarihi ve bugünü ----
-  ["Abdülkerim Bardakcı","TR","D","KON 2016-07 2022-07|GS 2022-07"],
+  ["Abdülkerim Bardakcı","TR","D","ADS 2014-07 2015-07|KON 2015-07 2017-07|SMS 2017-07 2018-01|KON 2020-07 2022-07|GS 2022-07"],
   ["Yunus Akgün","TR","F","GS 2018-07 2021-07|ADS 2021-07 2022-07|GS 2022-07 2023-08|LEI 2023-08 2024-07|GS 2024-07"],
   ["Eren Elmalı","TR","D","KAS 2020-08 2022-07|TS 2022-07 2025-02|GS 2025-02"],
   ["Berkan Kutlu","TR","OS","ALN 2020-08 2021-07|GS 2021-07 2023-09|GEN 2023-09 2024-01|GS 2024-01 2026-01|KON 2026-01 2026-08|KOC 2026-08"],
   ["Gabriel Sara","BR","OS","GS 2024-08"],
   ["Roland Sallai","HU","F","SCF 2018-07 2024-08|GS 2024-08"],
-  ["Younès Belhanda","MA","OS","MTP 2008-07 2013-07|S04 2016-01 2016-07|NIC 2016-07 2017-07|GS 2017-07 2022-01|ADS 2022-01 2023-07"],
-  ["Sofiane Feghouli","DZ","OS","VAL 2010-07 2016-07|WHU 2016-07 2017-08|GS 2017-08 2022-07|KAR 2022-07 2023-07"],
+  ["Younès Belhanda","MA","OS","MTP 2009-07 2013-07|S04 2016-01 2016-07|NIC 2016-07 2017-07|GS 2017-07 2021-08|ADS 2021-08 2023-07"],
+  ["Sofiane Feghouli","DZ","OS","VAL 2010-07 2011-01|ALM 2011-01 2011-07|VAL 2011-07 2016-07|WHU 2016-07 2017-08|GS 2017-08 2022-07|KAR 2023-01 2024-07"],
   ["Mbaye Diagne","SN","F","KAS 2018-01 2019-01|GS 2019-01 2019-09|GS 2020-07 2021-01|WBA 2021-01 2021-07|KAR 2021-08 2022-07"],
   ["Tanguy Ndombele","FR","OS","OL 2017-07 2019-07|TOT 2019-07 2022-01|OL 2022-01 2022-07|NAP 2022-08 2023-07|GS 2023-08 2024-07|NIC 2024-07 2026-07"],
   ["Oğuz Aydın","TR","F","ALN 2021-07 2024-07|FB 2024-07"],
   ["İrfan Can Kahveci","TR","OS","GEB 2014-07 2017-01|IBFK 2017-01 2021-01|FB 2021-01 2026-01|KAS 2026-01 2026-06|FB 2026-06"],
   ["İsmail Yüksek","TR","OS","FB 2021-07"],
-  ["Mert Hakan Yandaş","TR","OS","SIV 2018-07 2020-09|FB 2020-09"],
+  ["Mert Hakan Yandaş","TR","OS","SIV 2017-07 2020-09|FB 2020-09"],
   ["Jayden Oosterwolde","NL","D","FB 2023-01"],
-  ["Rodrigo Becão","BR","D","UDI 2019-07 2023-07|FB 2023-07 2026-01|KAS 2026-01 2026-06|FB 2026-06 2026-09"],
+  ["Rodrigo Becão","BR","D","UDI 2019-07 2023-07|FB 2023-07 2026-01|KAS 2026-01 2026-07|FB 2026-07 2026-09"],
   ["Sebastian Szymański","PL","OS","FB 2023-07 2026-01|REN 2026-01"],
   ["Enner Valencia","EC","F","WHU 2014-07 2016-08|EVE 2016-08 2017-07|FB 2020-07 2023-07"],
   ["Max Kruse","DE","F","SCF 2012-07 2013-07|BMG 2013-07 2015-07|WOB 2015-07 2016-07|SVW 2016-07 2019-07|FB 2019-07 2020-06|UNB 2020-08 2022-01|WOB 2022-01 2023-01"],
   ["Vedat Muriqi","XK","F","RIZ 2018-07 2019-07|FB 2019-07 2020-09|LAZ 2020-09 2022-01|MAL 2022-01 2026-07|FB 2026-07"],
-  ["Josef de Souza","BR","OS","FB 2015-07 2018-07|BJK 2020-09 2022-07|IBFK 2024-01 2024-07"],
+  ["Josef de Souza","BR","OS","FB 2015-07 2018-07|BJK 2020-09 2023-01|IBFK 2024-01 2024-07"],
   ["Mathieu Valbuena","FR","OS","OM 2006-07 2014-08|OL 2015-07 2017-07|FB 2017-07 2019-07|OLY 2019-07 2022-07"],
   ["Martin Škrtel","SK","D","LIV 2008-01 2016-07|FB 2016-07 2019-07|IBFK 2019-08 2019-10"],
   ["Simon Kjær","DK","D","PAL 2008-01 2010-07|WOB 2010-07 2011-08|ROM 2011-08 2012-07|WOB 2012-07 2013-07|LIL 2013-07 2015-07|FB 2015-07 2017-07|SEV 2017-07 2019-08|ATA 2019-08 2020-01|MIL 2020-01 2024-07"],
   ["Atiba Hutchinson","CA","OS","BJK 2013-07 2023-07"],
-  ["Domagoj Vida","HR","D","BJK 2018-01 2021-08"],
-  ["Adem Ljajić","RS","OS","FIO 2010-01 2013-08|ROM 2013-08 2015-08|INT 2015-08 2016-07|TOR 2016-08 2018-08|BJK 2018-08 2021-08|KAR 2021-08 2023-07"],
-  ["Jeremain Lens","NL","OS","SUN 2015-08 2016-08|FB 2016-08 2017-07|BJK 2017-08 2020-07"],
+  ["Domagoj Vida","HR","D","B04 2010-07 2011-07|BJK 2018-01 2022-07"],
+  ["Adem Ljajić","RS","OS","FIO 2010-01 2013-08|ROM 2013-08 2015-08|INT 2015-08 2016-07|TOR 2016-08 2018-08|BJK 2018-08 2022-07|KAR 2022-07 2023-07"],
+  ["Jeremain Lens","NL","OS","SUN 2015-08 2016-08|FB 2016-08 2017-07|BJK 2017-08 2021-02|KAR 2021-02 2021-07|BJK 2021-07 2022-07"],
   ["Gary Medel","CL","OS","SEV 2011-01 2013-08|INT 2014-08 2017-08|BJK 2017-08 2019-08|BLG 2019-08 2023-07"],
   ["Necip Uysal","TR","OS","BJK 2009-07"],
-  ["Oğuzhan Özyakup","TR","OS","BJK 2012-07 2020-10|FEY 2020-10 2021-07"],
+  ["Oğuzhan Özyakup","TR","OS","ARS 2011-07 2012-07|BJK 2012-07 2020-10|FEY 2020-10 2021-07|BJK 2021-07 2022-07"],
   ["Kenan Karaman","TR","F","TSG 2013-07 2014-07|H96 2014-07 2018-07|F95 2018-07 2021-07|BJK 2021-07 2022-09|S04 2022-09"],
   ["Wout Weghorst","NL","F","WOB 2018-07 2022-01|BRN 2022-01 2022-08|BJK 2022-08 2023-01|MUN 2023-01 2023-07|TSG 2023-07 2024-07|AJA 2024-08 2026-07"],
   ["Rachid Ghezzal","DZ","OS","OL 2012-07 2017-07|ASM 2017-07 2018-08|LEI 2018-08 2019-08|FIO 2019-08 2020-07|BJK 2020-08 2024-07"],
   ["Lucas Biglia","AR","OS","LAZ 2013-07 2017-07|MIL 2017-07 2020-07|KAR 2020-08 2022-07"],
   ["Wilfried Zaha","CI","F","CRY 2010-07 2013-07|MUN 2013-07 2014-08|CRY 2014-08 2023-07|GS 2023-07 2024-08|OL 2024-08 2025-01"],
-  ["Gökhan Gönül","TR","D","GEB 2004-07 2007-07|FB 2007-07 2016-07|BJK 2016-07 2021-07"],
+  ["Gökhan Gönül","TR","D","GEB 2002-07 2003-07|FB 2007-07 2016-07|BJK 2016-07 2020-07|FB 2020-07 2021-07|RIZ 2021-07 2023-07"],
   ["Ernest Muçi","AL","OS","BJK 2024-01 2025-08|TS 2025-08"],
   ["Milot Rashica","XK","F","SVW 2018-01 2021-07|NOR 2021-07 2022-09|GS 2022-09 2023-07|BJK 2023-08"],
-  ["Gedson Fernandes","PT","OS","BEN 2017-07 2020-01|TOT 2020-01 2021-01|GS 2021-02 2021-07|RIZ 2021-08 2022-07|BJK 2022-07 2025-07"],
+  ["Gedson Fernandes","PT","OS","BEN 2017-07 2020-01|TOT 2020-01 2021-01|GS 2021-02 2021-07|RIZ 2022-01 2022-07|BJK 2022-07 2025-07"],
   ["Rafa Silva","PT","F","BEN 2016-08 2024-07|BJK 2024-07 2026-01|BEN 2026-01"],
   ["Semih Kılıçsoy","TR","F","BJK 2022-08 2025-08|CAG 2025-08 2026-07|BJK 2026-07"],
   ["Paul Onuachu","NG","F","SOU 2023-02 2023-09|TS 2023-09 2024-07|SOU 2024-07 2025-06|TS 2025-06"],
@@ -1017,59 +1022,60 @@ const PLAYERS = [
   ["Ozan Tufan","TR","OS","BUR 2012-07 2015-07|FB 2015-07 2019-08|ALN 2019-08 2020-07|FB 2020-07 2021-08|WAT 2021-08 2022-01|FB 2022-01 2022-07|TS 2024-06"],
   ["Krzysztof Piątek","PL","F","GEN 2018-07 2019-01|MIL 2019-01 2020-01|HER 2020-01 2022-01|FIO 2022-01 2022-07|SAL 2022-09 2023-07|IBFK 2023-07 2025-07"],
   ["Eldor Shomurodov","UZ","F","GEN 2020-10 2021-08|ROM 2021-08 2023-01|SPE 2023-01 2023-07|CAG 2023-07 2024-07|ROM 2024-07 2025-07|IBFK 2025-07"],
-  ["Mehmet Topal","TR","OS","GS 2007-07 2010-07|VAL 2010-07 2012-07|FB 2012-07 2018-07|IBFK 2018-07 2020-07"],
+  ["Mehmet Topal","TR","OS","GS 2006-07 2010-07|VAL 2010-07 2012-07|FB 2012-07 2019-07|IBFK 2019-07 2021-07|BJK 2021-07 2022-07"],
   ["Alexander Sørloth","NO","F","CRY 2018-01 2019-07|TS 2019-07 2020-08|RBL 2020-09 2021-08|RSO 2021-08 2023-07|VIL 2023-07 2024-08|ATM 2024-08"],
   // ---- Aralık 2026 eklemesi C: Süper Lig'in güncel ve yakın tarihli oyuncuları ----
-  ["Davie Selke","DE","F","SVW 2013-07 2015-07|RBL 2015-07 2017-07|HER 2017-07 2020-01|SVW 2020-01 2021-07|HER 2021-07 2022-01|KOE 2022-01 2024-07|HSV 2024-07 2025-07|IBFK 2025-09"],
+  ["Davie Selke","DE","F","SVW 2013-07 2015-07|RBL 2015-07 2017-07|HER 2017-07 2020-01|SVW 2020-01 2021-07|HER 2021-07 2023-01|KOE 2023-01 2024-07|HSV 2024-07 2025-07|IBFK 2025-09"],
   ["Abbosbek Fayzullaev","UZ","OS","IBFK 2025-01"],
-  ["Yusuf Sarı","TR","OS","TS 2017-07 2021-07|ADS 2021-07 2023-07|IBFK 2023-08"],
-  ["Olivier Kemen","CM","OS","KAY 2021-08 2023-07|IBFK 2023-07"],
-  ["Bertuğ Yıldırım","TR","F","HAT 2021-07 2024-01|REN 2024-01 2025-08|IBFK 2025-08"],
-  ["Andreas Skov Olsen","DK","F","BLG 2019-08 2022-01|WOB 2025-02 2026-08|IBFK 2026-08"],
-  ["Volkan Babacan","TR","K","IBFK 2013-07"],
+  ["Yusuf Sarı","TR","OS","OM 2017-07 2019-07|TS 2019-07 2022-01|RIZ 2022-01 2022-07|ADS 2022-07 2025-07|IBFK 2025-07"],
+  ["Olivier Kemen","CM","OS","OL 2016-07 2017-07|OL 2018-07 2019-07|KAY 2021-07 2024-07|IBFK 2024-07"],
+  ["Bertuğ Yıldırım","TR","F","HAT 2021-07 2023-01|ANT 2023-01 2023-07|REN 2023-07 2024-08|GET 2024-08 2025-07|IBFK 2025-07"],
+  ["Andreas Skov Olsen","DK","F","BLG 2019-08 2022-07|WOB 2025-01 2026-01|IBFK 2026-07"],
+  ["Volkan Babacan","TR","K","IBFK 2014-07"],
   ["Ianis Hagi","RO","OS","FIO 2016-08 2018-01|ALA 2023-08 2024-07|ALN 2025-07"],
   ["Hwang Ui-jo","KR","F","BOR 2019-08 2022-08|OLY 2022-08 2023-01|ALN 2024-08"],
-  ["Fidan Aliti","XK","D","ALN 2022-08"],
-  ["Florent Hadergjonaj","XK","D","FCI 2016-07 2017-08|HUD 2017-08 2020-08|KAS 2020-08 2022-07|ALN 2022-07"],
-  ["Juan","BR","F","GOZ 2024-07"],
-  ["Romulo","BR","F","GOZ 2024-02 2025-07|RBL 2025-07"],
+  ["Fidan Aliti","XK","D","ALN 2023-07"],
+  ["Florent Hadergjonaj","XK","D","FCI 2016-07 2017-08|HUD 2017-08 2020-01|KAS 2020-01 2023-07|ALN 2023-07"],
+  ["Juan","BR","F","GOZ 2024-07 2026-08"],
+  ["Romulo","BR","F","GOZ 2024-02 2025-08|RBL 2025-08"],
   ["Marius Mouandilmadji","TD","F","SMS 2023-07"],
-  ["Tanguy Coulibaly","FR","OS","VFB 2019-07 2024-07|SMS 2025-08"],
-  ["Emre Kılınç","TR","OS","SIV 2017-07 2020-08|GS 2020-08 2022-07|SMS 2023-07"],
-  ["Mohamed Bayo","GN","F","CLE 2021-07 2022-07|LIL 2022-07 2023-08|LEH 2023-08 2024-07|GAZ 2024-08 2026-07|SMS 2026-07"],
-  ["Haris Hajradinović","BA","OS","KAS 2020-08"],
+  ["Tanguy Coulibaly","FR","OS","VFB 2019-07 2023-07|MTP 2023-07 2025-07|SMS 2025-08"],
+  ["Emre Kılınç","TR","OS","SIV 2017-07 2020-08|GS 2020-08 2022-08|ANK 2022-08 2023-07|SMS 2023-07"],
+  ["Mohamed Bayo","GN","F","CLE 2020-07 2022-07|LIL 2022-07 2023-08|LEH 2023-08 2024-07|LIL 2024-07 2025-01|GAZ 2025-08 2026-07|SMS 2026-07"],
+  ["Haris Hajradinović","BA","OS","KAS 2019-07"],
   ["Mortadha Ben Ouanes","TN","D","KAS 2021-08"],
-  ["Kerem Demirbay","DE","OS","TSG 2016-07 2019-07|B04 2019-07 2023-07|GS 2023-07 2025-07|KAS 2025-08"],
-  ["Marko Jevtović","RS","OS","BUR 2016-07 2019-07|KON 2019-07"],
-  ["Enis Bardhi","MK","OS","LEV 2017-07 2022-07|TS 2022-07 2024-01|KON 2025-07"],
-  ["Deniz Türüç","TR","OS","KAY 2016-07 2018-07|FB 2018-07 2020-08|IBFK 2020-08 2025-07|KON 2025-07"],
-  ["Jackson Muleka","CD","F","KAS 2021-08 2022-07|BJK 2022-07 2024-07|KON 2025-07"],
-  ["Valentin Mihăilă","RO","F","PAR 2021-01 2025-07|RIZ 2025-07"],
+  ["Kerem Demirbay","DE","OS","TSG 2016-07 2019-07|B04 2019-07 2023-07|GS 2023-07 2025-07|EYP 2025-07 2026-07|KAS 2026-07"],
+  ["Marko Jevtović","RS","OS","KON 2018-07 2021-07|GAZ 2022-08 2024-07|KON 2024-07"],
+  ["Enis Bardhi","MK","OS","LEV 2017-07 2022-07|TS 2022-07 2025-01|KON 2025-07"],
+  ["Deniz Türüç","TR","OS","KAY 2015-07 2019-07|FB 2019-07 2020-08|IBFK 2020-08 2026-07|KON 2026-07"],
+  ["Jackson Muleka","CD","F","KAS 2022-01 2022-07|BJK 2022-07 2024-08|KON 2025-07"],
+  ["Valentin Mihăilă","RO","F","PAR 2020-10 2022-01|ATA 2022-01 2022-07|PAR 2022-07 2025-07|RIZ 2025-07"],
   ["Yahia Fofana","CI","K","ANG 2022-07 2025-07|RIZ 2025-07"],
-  ["Ahmed Kutucu","TR","F","S04 2018-07 2021-07|IBFK 2021-08 2023-07|EYP 2023-07 2025-08|GS 2025-08 2026-08|RIZ 2026-08"],
-  ["Alexandru Maxim","RO","OS","VFB 2013-01 2017-07|M05 2017-07 2019-08|GAZ 2019-08"],
-  ["Emre Akbaba","TR","OS","ALN 2016-07 2018-07|GS 2018-07 2022-07|ADS 2022-07 2024-07|EYP 2024-07"],
-  ["Bruno Petković","HR","F","BLG 2016-07 2018-07|KOC 2025-08"],
-  ["M'Baye Niang","SN","F","MIL 2012-07 2014-01|MTP 2014-01 2014-07|MIL 2014-07 2015-01|GEN 2015-01 2015-07|MIL 2015-07 2017-01|TOR 2017-08 2018-07|REN 2018-07 2021-01|BOR 2021-08 2022-07|AUX 2023-01 2023-07|GEB 2025-08"],
-  ["Fabio Borini","IT","F","CHE 2009-07 2011-01|ROM 2011-08 2012-07|LIV 2012-08 2013-08|SUN 2013-08 2014-07|LIV 2014-07 2015-08|SUN 2015-08 2017-07|MIL 2017-07 2020-01|VER 2020-01 2021-07|KAR 2021-08 2023-07"],
-  ["Max Gradel","CI","OS","STE 2011-07 2015-07|BOU 2015-07 2017-07|TFC 2017-07 2019-09|SIV 2019-09 2023-07"],
-  ["Papiss Cissé","SN","F","SCF 2010-01 2012-01|NEW 2012-01 2016-07|ALN 2018-07 2020-07"],
-  ["Gökhan İnler","CH","OS","UDI 2007-07 2011-07|NAP 2011-07 2015-08|LEI 2015-08 2016-07|BJK 2016-07 2017-08|IBFK 2017-08 2019-07"],
-  ["Anthony Nwakaeme","NG","OS","TS 2018-07 2022-07|TS 2023-01 2025-07"],
-  ["Trezeguet","EG","OS","KAS 2017-01 2019-07|AVL 2019-07 2022-08|TS 2022-08 2023-09"],
-  ["Abdülkadir Ömür","TR","OS","TS 2016-07 2024-01"],
-  ["Okay Yokuşlu","TR","OS","KAY 2013-07 2016-07|TS 2016-07 2019-07|CEL 2019-07 2023-07|TS 2023-07 2025-07"],
+  ["Ahmed Kutucu","TR","F","S04 2018-07 2021-01|IBFK 2021-08 2022-08|IBFK 2023-01 2023-07|EYP 2023-07 2025-08|GS 2025-08 2026-08|RIZ 2026-08"],
+  ["Alexandru Maxim","RO","OS","VFB 2013-01 2017-07|M05 2017-07 2020-01|GAZ 2020-01 2023-02|BJK 2023-02 2023-07|GAZ 2023-07"],
+  ["Emre Akbaba","TR","OS","ANT 2013-07 2016-07|ALN 2016-07 2018-07|GS 2018-07 2021-07|ALN 2021-07 2022-07|ADS 2022-07 2024-07|EYP 2024-07 2026-07|KAR 2026-07"],
+  ["Bruno Petković","HR","F","BLG 2017-07 2018-01|VER 2018-01 2018-07|KOC 2025-08"],
+  ["M'Baye Niang","SN","F","CAE 2011-07 2012-07|MIL 2012-07 2014-01|MTP 2014-01 2014-07|MIL 2014-07 2015-01|GEN 2015-01 2015-07|MIL 2015-07 2017-01|WAT 2017-01 2017-07|TOR 2017-08 2018-07|REN 2018-07 2021-01|BOR 2021-08 2022-07|AUX 2022-09 2023-07|ADS 2023-07 2024-01|SAM 2025-01 2025-07|GEB 2025-08 2026-07"],
+  ["Fabio Borini","IT","F","CHE 2009-07 2011-07|ROM 2011-08 2012-07|LIV 2012-08 2013-08|SUN 2013-08 2014-07|LIV 2014-07 2015-08|SUN 2015-08 2017-07|MIL 2017-07 2020-01|VER 2020-01 2020-10|KAR 2021-02 2023-07|SAM 2023-07 2025-07"],
+  ["Max Gradel","CI","OS","LEE 2009-10 2011-07|STE 2011-07 2015-07|BOU 2015-07 2017-07|TFC 2017-07 2020-08|SIV 2020-08 2023-07|GAZ 2023-07 2024-02"],
+  ["Papiss Cissé","SN","F","SCF 2010-01 2012-01|NEW 2012-01 2016-07|ALN 2018-07 2020-08|FB 2020-08 2021-07|RIZ 2022-01 2022-07"],
+  ["Gökhan İnler","CH","OS","UDI 2007-07 2011-07|NAP 2011-07 2015-08|LEI 2015-08 2016-07|BJK 2016-07 2017-08|IBFK 2017-08 2020-07|ADS 2020-07 2023-07"],
+  ["Anthony Nwakaeme","NG","OS","TS 2018-07 2022-07|TS 2024-07"],
+  ["Trezeguet","EG","OS","KAS 2017-07 2019-07|AVL 2019-07 2022-01|IBFK 2022-01 2022-07|TS 2022-08 2024-08"],
+  ["Abdülkadir Ömür","TR","OS","TS 2016-07 2024-01|RIZ 2025-01 2025-07|ANT 2025-07 2026-07"],
+  ["Okay Yokuşlu","TR","OS","KAY 2011-07 2015-07|TS 2015-07 2018-07|CEL 2018-07 2021-01|WBA 2021-01 2021-07|CEL 2021-07 2022-01|GET 2022-01 2022-07|WBA 2022-07 2024-07|TS 2024-07"],
   ["Stefan Savić","ME","D","MCI 2011-07 2012-08|FIO 2012-08 2015-07|ATM 2015-07 2024-08|TS 2024-08"],
-  ["Joshua King","NO","F","BOU 2015-07 2021-02|EVE 2021-02 2021-07|WAT 2021-07 2022-07|FB 2022-07 2023-07|TFC 2023-07 2024-07"],
-  ["Serdar Aziz","TR","D","BUR 2011-07 2015-08|GS 2015-08 2018-07|FB 2018-07 2023-07"],
-  ["Romain Saïss","MA","D","ANG 2015-07 2016-08|WOL 2016-08 2022-07|BJK 2022-07 2023-02"],
-  ["Gabriel Paulista","BR","D","VIL 2013-07 2015-01|ARS 2015-01 2017-08|VAL 2017-08 2024-01|ATM 2024-01 2024-07|BJK 2024-07 2025-07"],
+  ["Joshua King","NO","F","BMG 2011-01 2011-07|BLB 2013-01 2015-07|BOU 2015-07 2021-02|EVE 2021-02 2021-07|WAT 2021-07 2022-07|FB 2022-07 2024-07|TFC 2024-07 2025-07"],
+  ["Serdar Aziz","TR","D","BUR 2010-07 2016-07|GS 2016-07 2019-01|FB 2019-01 2025-07"],
+  ["Romain Saïss","MA","D","ANG 2015-07 2016-08|WOL 2016-08 2022-07|BJK 2022-07 2023-07"],
+  ["Gabriel Paulista","BR","D","VIL 2013-07 2015-01|ARS 2015-01 2017-08|VAL 2017-08 2024-01|ATM 2024-01 2024-07|BJK 2024-07 2026-01"],
   ["Mason Greenwood","EN","F","MUN 2019-01 2023-08|GET 2023-09 2024-07|OM 2024-07 2026-07|FB 2026-07"],
   ["Leandro Trossard","BE","F","BHA 2019-07 2023-01|ARS 2023-01 2026-07|BJK 2026-07"],
   ["Wilfred Ndidi","NG","OS","LEI 2017-01 2025-07|BJK 2025-07"],
   ["Nélson Semedo","PT","D","BEN 2015-07 2017-07|FCB 2017-07 2020-09|WOL 2020-09 2025-07|FB 2025-07"],
   ["Wilfried Singo","CI","D","TOR 2019-07 2023-08|ASM 2023-08 2025-08|GS 2025-08"],
-  ["Edson Álvarez","MX","OS","AJA 2019-07 2023-08|WHU 2023-08 2025-09|FB 2025-09"]
+  ["Edson Álvarez","MX","OS","AJA 2019-07 2023-08|WHU 2023-08 2025-09|FB 2025-09 2026-07|WHU 2026-07"],
+  ["Umut Bozok","TR","F","LOR 2019-07 2021-02|KAS 2021-07 2022-07|TS 2022-08 2025-02|EYP 2025-02 2026-07|IBFK 2026-07"]
 ];
 
 
@@ -1472,7 +1478,7 @@ const fitsFree = p => freeCells().filter(i => p.tags.has(S.cells[i]));
 // ---- Arkadaşlarla: oda ----
 const ART_URL = location.href.split("#")[0];
 const NKEY = "futbolBingoAd";
-const ROOM = {code: null, phase: "setup", nr: null, status: "idle", peers: [], gone: {}, cd: 0, cdT: 0};
+const ROOM = {code: null, phase: "setup", nr: null, status: "idle", peers: [], gone: {}, cd: 0, cdT: 0, ready: 0};
 const roomP = (async () => { try { return window.claude && window.claude.use ? await window.claude.use("room") : null; } catch (e) { return null; } })();
 const hashCode = () => { const m = /^#oda-([a-z0-9]{4,10})$/.exec(location.hash); return m ? m[1] : null; };
 const newCode = () => { const a = "abcdefghjkmnpqrstuvwxyz23456789", v = new Uint32Array(5); crypto.getRandomValues(v); return Array.from(v, x => a[x % a.length]).join(""); };
@@ -1497,14 +1503,14 @@ function myTotals() {
 }
 function myRow() {
   const g = myRoomGame(), tt = myTotals();
-  return {T: tt.T, k: tt.k, n: myName(), r: g ? S.r : 0, st: STS.includes(ROOM.phase) ? ROOM.phase : "lobby", f: g ? Object.keys(S.filled).length : 0, m: g ? S.mis : 0, p: g ? S.pass : 0, i: g ? S.pos : 0, t: g ? Math.round(S.el || 0) : 0, g: g ? gridStr() : "", s: g ? calcScore(S).total : 0};
+  return {T: tt.T, k: tt.k, n: myName(), r: g ? S.r : 0, st: STS.includes(ROOM.phase) ? ROOM.phase : "lobby", f: g ? Object.keys(S.filled).length : 0, m: g ? S.mis : 0, p: g ? S.pass : 0, i: g ? S.pos : 0, t: g ? Math.round(S.el || 0) : 0, g: g ? gridStr() : "", s: g ? calcScore(S).total : 0, rd: ROOM.ready || 0};
 }
 function pushPresence() { if (ROOM.nr) ROOM.nr.presence(myRow()).catch(() => {}); }
 // Başkalarından gelen veri güvenilmez: her alanı sınırla
 function cleanP(pr) {
   pr = pr || {};
   return {n: (typeof pr.n === "string" && pr.n.trim() ? pr.n.trim() : "Oyuncu").slice(0, 16), r: clampI(pr.r, 0, 9999), st: STS.includes(pr.st) ? pr.st : "lobby",
-    f: clampI(pr.f, 0, 16), m: clampI(pr.m, 0, 99), p: clampI(pr.p, 0, 99), i: clampI(pr.i, 0, 99), t: clampI(pr.t, 0, 3600000), g: typeof pr.g === "string" && /^[012]{16}$/.test(pr.g) ? pr.g : "", s: clampI(pr.s, 0, 99999), T: clampI(pr.T, 0, 9999999), k: clampI(pr.k, 0, 999)};
+    f: clampI(pr.f, 0, 16), m: clampI(pr.m, 0, 99), p: clampI(pr.p, 0, 99), i: clampI(pr.i, 0, 99), t: clampI(pr.t, 0, 3600000), g: typeof pr.g === "string" && /^[012]{16}$/.test(pr.g) ? pr.g : "", s: clampI(pr.s, 0, 99999), T: clampI(pr.T, 0, 9999999), k: clampI(pr.k, 0, 999), rd: clampI(pr.rd, 0, 9999)};
 }
 function activeRound() {
   let a = 0;
@@ -1515,6 +1521,37 @@ function maxRound() {
   let a = myRoomGame() ? S.r : 0;
   for (const p of ROOM.peers) a = Math.max(a, cleanP(p.presence).r);
   return a;
+}
+// ---- Yeni tur onayı: bir tur oynandıktan sonra yeni tur, odadaki herkes hazır olunca başlar ----
+const othersP = () => ROOM.nr ? ROOM.peers.filter(p => !(p.isMe && p.sameTab)).map(p => cleanP(p.presence)) : [];
+const nextRound = () => maxRound() + 1;
+function readyMode() {
+  if (!ROOM.nr || !ROOM.code) return false;
+  if (ROOM.phase === "done") return myRoomGame() && activeRound() <= S.r;
+  if (ROOM.phase === "lobby") return activeRound() === 0 && othersP().some(c => c.r > 0);
+  return false;
+}
+const isRdy = (c, N) => (c.st === "done" || c.st === "lobby") && c.rd === N;
+function readyInfo() {
+  const N = nextRound(), me = ROOM.ready === N;
+  const rows = ROOM.peers.filter(p => !(p.isMe && p.sameTab)).map(p => cleanP(p.presence));
+  const wait = rows.filter(c => !isRdy(c, N)).map(c => c.n);
+  if (!me) wait.unshift(myName());
+  const total = rows.length + 1;
+  return {N, me, total, k: total - wait.length, wait, all: wait.length === 0};
+}
+function checkReady() {
+  if (!readyMode()) return false;
+  const ri = readyInfo();
+  if (ri.me && ri.all) { startRound(ri.N); return true; }
+  return false;
+}
+function readyNote() {
+  if (!readyMode()) return "";
+  const ri = readyInfo();
+  if (ri.total < 2) return "";
+  if (!ri.me) return `Yeni tur, herkes Yeni tur'a basınca başlar · hazır: ${ri.k}/${ri.total}`;
+  return `Hazır: ${ri.k}/${ri.total}` + (ri.wait.length ? ` · bekleniyor: ${ri.wait.join(", ")}` : "");
 }
 function rankList() {
   const R = myRoomGame() ? S.r : 0;
@@ -1532,8 +1569,9 @@ function ranksHTML() {
     const ranked = inR(x); if (ranked) k++;
     const st = x.gone ? "ayrıldı" : !ranked ? (x.st === "lobby" || !x.r ? "lobide" : "Tur " + x.r)
       : x.st === "cd" ? "başlıyor" : x.st === "play" ? `${x.f}/16 · ${x.i + 1}. oyuncuda · ${x.m} hata` : (x.f === 16 ? "Bingo" : x.f + "/16") + ` · bitti · ${x.m} hata · ${fmtT(x.t)}`;
+    const rdy = readyMode() && isRdy(x, nextRound()) && !x.gone ? " · hazır ✓" : "";
     const mini = (x.g || "0".repeat(16)).split("").map(c => `<i class="q${c}"></i>`).join("");
-    return `<li class="${x.me ? "me" : ""}${x.gone ? " gone" : ""}"><span class="rk">${ranked ? k : "–"}</span><span class="mini" aria-hidden="true">${mini}</span><span class="nmx"><b>${esc(x.n)}</b>${x.me ? " <em>sen</em>" : ""}<small>${esc(st)}</small></span><span class="sc">${ranked ? nF(x.s) : ""}</span></li>`;
+    return `<li class="${x.me ? "me" : ""}${x.gone ? " gone" : ""}"><span class="rk">${ranked ? k : "–"}</span><span class="mini" aria-hidden="true">${mini}</span><span class="nmx"><b>${esc(x.n)}</b>${x.me ? " <em>sen</em>" : ""}<small>${esc(st + rdy)}</small></span><span class="sc">${ranked ? nF(x.s) : ""}</span></li>`;
   }).join("");
 }
 function totalRows() {
@@ -1559,7 +1597,9 @@ function onPeers(ch) {
   ROOM.peers = ch.peers.filter(p => p.kind === "viewer");
   for (const p of ch.left) { const c = cleanP(p.presence); if (c.st === "play" || c.st === "done") ROOM.gone[p.peer] = p.presence; }
   const act = activeRound();
-  if (ROOM.phase === "lobby" && act > 0) startRound(act); else renderRoom();
+  if (ROOM.phase === "lobby" && act > 0) startRound(act);
+  else if (ROOM.phase === "done" && ROOM.ready && act === ROOM.ready) startRound(act);
+  else if (!checkReady()) renderRoom();
 }
 async function connectRoom() {
   const code = ROOM.code;
@@ -1579,7 +1619,7 @@ async function connectRoom() {
 function leaveNamed() {
   if (ROOM.nr) ROOM.nr.leave().catch(() => {});
   clearInterval(ROOM.cdT);
-  Object.assign(ROOM, {nr: null, peers: [], gone: {}, status: "idle"});
+  Object.assign(ROOM, {nr: null, peers: [], gone: {}, status: "idle", ready: 0});
 }
 function openRoom(code) {
   MODE = "oda";
@@ -1604,7 +1644,7 @@ function leaveRoom() {
 function startRound(r) {
   if (!ROOM.code) return;
   clearInterval(ROOM.cdT);
-  S = freshRoom(ROOM.code, r); ROOM.gone = {}; ROOM.phase = "cd"; ROOM.cd = 3;
+  S = freshRoom(ROOM.code, r); ROOM.gone = {}; ROOM.phase = "cd"; ROOM.cd = 3; ROOM.ready = 0;
   $("endOv").classList.remove("on");
   save(); render();
   ROOM.cdT = setInterval(() => {
@@ -1613,13 +1653,29 @@ function startRound(r) {
   }, 1000);
 }
 function roomAction() {
-  if (ROOM.phase === "lobby") startRound(ROOM.nr ? maxRound() + 1 : 1);
-  else if (ROOM.phase === "done" && ROOM.nr) { const act = activeRound(); startRound(act > S.r ? act : maxRound() + 1); }
+  if (!ROOM.nr) { if (ROOM.phase === "lobby") startRound(1); return; }
+  const act = activeRound();
+  if (ROOM.phase === "done" && myRoomGame() && act > S.r) { startRound(act); return; }   // başlamış tura katıl
+  if (readyMode()) {                                     // Yeni tur ⇄ Hazır
+    const N = nextRound();
+    ROOM.ready = ROOM.ready === N ? 0 : N;
+    pushPresence();
+    if (!checkReady()) renderRoom();
+    return;
+  }
+  if (ROOM.phase === "lobby") startRound(maxRound() + 1);  // ilk tur
 }
 function roomBtnLabel() {
-  if (ROOM.phase === "lobby") return ROOM.nr ? "Turu başlat" : "Başla";
+  if (ROOM.phase === "lobby" && !ROOM.nr) return "Başla";
+  if (readyMode()) return ROOM.ready === nextRound() ? "Hazır" : "Yeni tur";
+  if (ROOM.phase === "lobby") return "Turu başlat";
   if (ROOM.phase === "done" && ROOM.nr) return activeRound() > S.r ? "Yeni tura katıl" : "Yeni tur";
   return "";
+}
+function paintReady() {
+  const on = readyMode() && ROOM.ready === nextRound(), note = readyNote();
+  for (const id of ["roomStart", "lockBtn", "againBtn"]) { $(id).classList.toggle("rdy", on); $(id).setAttribute("aria-pressed", readyMode() ? String(on) : "false"); if (!readyMode()) $(id).removeAttribute("aria-pressed"); }
+  for (const id of ["roomRdy", "endRdy"]) { $(id).textContent = note; $(id).hidden = !note; }
 }
 function renderRoom() {
   $("roomBox").hidden = MODE !== "oda";
@@ -1629,7 +1685,7 @@ function renderRoom() {
   if (pre) {
     const j = ROOM.phase === "join";
     $("roomTitle").textContent = j ? "Odaya davet edildin" : "Arkadaşlarla oyna";
-    $("roomIntro").textContent = (j ? "Adını yaz ve odaya gir." : "Bir oda kur, davet linkini arkadaşlarına gönder.") + " Odadaki herkes aynı kartı ve aynı desteyi oynar; her oyuncu için 10 saniye var.";
+    $("roomIntro").textContent = (j ? "Adını yaz ve odaya gir." : "Bir oda kur, davet linkini arkadaşlarına gönder.") + " Odadaki herkes aynı kartı ve aynı desteyi oynar; her oyuncu için 10 saniye var. Tur bitince yeni tur, herkes Yeni tur'a basınca başlar.";
     $("roomGo").textContent = j ? "Odaya gir" : "Oda kur";
     return;
   }
@@ -1645,6 +1701,8 @@ function renderRoom() {
   $("roomStart").textContent = lbl; $("roomStart").hidden = !lbl;
   paintTotals();
   if ($("endOv").classList.contains("on") && S && S.mode === "oda") { $("endRanks").innerHTML = ranksHTML(); $("againBtn").textContent = lbl || "Yeni tur"; }
+  if (ROOM.phase === "lobby" && !$("lock").hidden) { $("lockTxt").textContent = lobbyTxt(); $("lockBtn").textContent = lbl || "Başla"; }
+  paintReady();
 }
 function renderSoloLock() {
   $("grid").innerHTML = '<div class="cell ph" aria-hidden="true"></div>'.repeat(16);
@@ -1665,13 +1723,14 @@ function startSolo() {
   if (!S || S.mode === "oda" || S.started !== false) return;
   S.started = true; save(); render();
 }
+const lobbyTxt = () => readyMode() ? "Odada tur oynandı. Yeni tur, herkes Yeni tur'a basınca başlar." : ROOM.nr ? "Herkes gelince turu başlat. Kart, tur başlayınca açılır." : "Başla'ya basınca kart açılır.";
 function renderLocked() {
   const ph = ROOM.phase;
   $("grid").innerHTML = '<div class="cell ph" aria-hidden="true"></div>'.repeat(16);
   $("lock").hidden = false; $("lock").classList.toggle("big", ph === "cd");
   $("lockBig").textContent = ph === "cd" ? String(ROOM.cd) : ph === "lobby" ? "Hazır mısın?" : "Arkadaşlarla oyna";
-  $("lockTxt").textContent = ph === "cd" ? `Tur ${S ? S.r : 1} başlıyor` : ph === "lobby" ? (ROOM.nr ? "Herkes gelince turu başlat. Kart, tur başlayınca açılır." : "Başla'ya basınca kart açılır.") : ph === "join" ? "Adını yaz ve odaya gir." : "Adını yaz ve oda kur.";
-  $("lockBtn").hidden = ph !== "lobby"; $("lockBtn").textContent = roomBtnLabel() || "Başla";
+  $("lockTxt").textContent = ph === "cd" ? `Tur ${S ? S.r : 1} başlıyor` : ph === "lobby" ? lobbyTxt() : ph === "join" ? "Adını yaz ve odaya gir." : "Adını yaz ve oda kur.";
+  $("lockBtn").hidden = ph !== "lobby"; $("lockBtn").textContent = roomBtnLabel() || "Başla"; paintReady();
   $("left").textContent = 32; $("score").textContent = 0;
   $("pname").textContent = ROOM.code ? "Oda" : "Arkadaşlarla";
   $("pmeta").textContent = ph === "cd" ? "Hazırlan…" : ph === "lobby" ? "Tur başlamadı" : ph === "join" ? "Davet edildin" : "Oda kurulmadı";
@@ -1862,6 +1921,7 @@ function showEnd() {
   }).join("") + "</ul>" : "";
   $("againBtn").textContent = room ? (roomBtnLabel() || "Yeni tur") : "Yeni Oyun";
   $("againBtn").hidden = room && !ROOM.nr;
+  if (room) paintReady(); else { $("againBtn").classList.remove("rdy"); $("againBtn").removeAttribute("aria-pressed"); $("endRdy").hidden = true; }
   $("shareTxt").style.display = "none";
   $("endOv").classList.add("on"); $("endOv").querySelector(".dlg").scrollTop = 0; ($("againBtn").hidden ? $("closeBtn") : $("againBtn")).focus({preventScroll: true});
 }
