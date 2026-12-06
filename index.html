@@ -285,7 +285,7 @@ textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(-
       <li>“Almanya Bundesliga kazandı”: o ligi kazanan kadrodaydı (o sezon kulüpte en az 3 ay). “Almanya Bundesliga Gol Kralı oldu”: o ligde en az bir kez gol kralı oldu, ortak gol krallığı dahil.</li>
       <li>Kupa kareleri: kupayı kazanan kadrodaydı (devre arasından önce gelmiş, finalde hâlâ kulüpte). Şampiyonlar Ligi'ne eski Şampiyon Kulüpler Kupası, UEFA Avrupa Ligi'ne eski UEFA Kupası dahil.</li>
       <li>Yanlış kare hata sayılır ve oyuncu gider. Uygun kare yoksa ya da daha iyi bir oyuncu bekliyorsan pas geç.</li>
-      <li>Puan: oyun sırasında her doğru kare +10. Bitişte puan yeniden hesaplanır: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata). 16 kareyi doldurursan +200 Bingo bonusu; jokeri kullanmadan doldurursan +300. Süre bütçesi destedeki oyuncu başına 10 saniyedir; ne kadar hızlı bitirirsen hız bonusu o kadar büyür.</li>
+      <li>Puan: oyun sırasında her doğru kare +10. Bitişte puan yeniden hesaplanır: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata). 16 kareyi doldurursan +200 Bingo bonusu; jokeri kullanmadan ya da hiç hata yapmadan doldurursan +300, ikisini birden yaparsan +400. Süre bütçesi destedeki oyuncu başına 10 saniyedir; ne kadar hızlı bitirirsen hız bonusu o kadar büyür.</li>
       <li>Joker oyun başına bir kez: oyuncuyu uyduğu tüm boş karelere birden yerleştirir. Uyduğu kare yoksa joker boşa gider.</li>
       <li>Butonların altındaki noktalar desteyi gösterir: yeşil doğru, kırmızı yanlış, gri pas, sarı joker.</li>
       <li>Deste bitmeden 16 kareyi doldurursan Bingo. Günün kartı herkes için aynıdır; Serbest modda istediğin kadar yeni oyun açabilirsin.</li>
@@ -1573,15 +1573,19 @@ function save() {
 }
 const cur = () => S.pos < S.deck.length ? G.players[S.deck[S.pos]] : null;
 // ---- Puan (futbolquiz.com tek kişilik Futbol Bingo formülü) ----
-// Oyun sırasında: her doğru kare +10. Bitişte: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata), 16/16 ise +200 (joker kullanılmadıysa +300).
+// Oyun sırasında: her doğru kare +10. Bitişte: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata), 16/16 ise +200; jokersiz ya da hatasız +300; ikisi birden +400.
 // Süre bütçesi: destedeki oyuncu × 10 sn; kalan = bütçe − geçen süre (en az 0).
-const P = {live: 10, base: 70, speed: 30, wrong: 15, mult: 1.2, bingo: 200, bingoNoJoker: 300};
+const P = {live: 10, base: 70, speed: 30, wrong: 15, mult: 1.2, bingo: 200, bingoNoJoker: 300, bingoNoMiss: 300, bingoPerfect: 400};
+// Bingo türü: jokersiz ve hatasız 400, yalnız jokersiz ya da yalnız hatasız 300, diğer 200
+const bingoKind = st => st.joker && !(st.mis || 0) ? "perfect" : st.joker ? "nojoker" : !(st.mis || 0) ? "nomiss" : "plain";
+const BINGO_PTS = {perfect: P.bingoPerfect, nojoker: P.bingoNoJoker, nomiss: P.bingoNoMiss, plain: P.bingo};
+const BINGO_TXT = {perfect: "Jokersiz ve Hatasız Bingo!", nojoker: "Jokersiz Bingo!", nomiss: "Hatasız Bingo!", plain: "Bingo!"};
 const nF = x => Number(x).toLocaleString("tr-TR");
 function calcScore(st) {
   const c = Object.keys(st.filled).length, w = st.mis || 0, t = st.deck.length * 10, n = Math.floor((st.el || 0) / 1000), r = Math.max(0, t - n);
   const base = c * P.base, speed = c * r / t * P.speed, pen = w * P.wrong;
   const raw = Math.max(0, Math.round((base + speed - pen) * P.mult)), full = c >= 16;
-  const bonus = full ? (st.joker ? P.bingoNoJoker : P.bingo) : 0;
+  const bonus = full ? BINGO_PTS[bingoKind(st)] : 0;
   return {c, w, t, n, r, base, speed, pen, raw, full, bonus, total: raw + bonus};
 }
 const shownScore = () => S.over ? calcScore(S).total : Object.keys(S.filled).length * P.live;
@@ -2017,7 +2021,7 @@ function showEnd() {
   const sc = calcScore(S);
   $("endT").textContent = nF(sc.total) + " puan";
   const head = room ? `Oda · Tur ${S.r}` : S.mode === "daily" ? `Günün kartı · ${trDate(S.dk)}` : "Serbest";
-  $("endS").textContent = head + ` · ${won ? (S.joker ? "Jokersiz Bingo! 16/16" : "Bingo! 16/16") : n + "/16 kare"} · ${S.mis} hata · ${S.pass} pas` + (S.to ? ` (${S.to} süre doldu)` : "") + (FEAT.hint ? ` · ${S.hint} ipucu` : "") + (S.joker && !won ? " · joker kullanılmadı" : "");
+  $("endS").textContent = head + ` · ${won ? BINGO_TXT[bingoKind(S)] + " 16/16" : n + "/16 kare"} · ${S.mis} hata · ${S.pass} pas` + (S.to ? ` (${S.to} süre doldu)` : "") + (FEAT.hint ? ` · ${S.hint} ipucu` : "") + (S.joker && !won ? " · joker kullanılmadı" : "");
   $("endE").textContent = emojiGrid();
   const st = store.stats;
   const avg = S.rc ? (S.rt / S.rc / 1000).toLocaleString("tr-TR", {maximumFractionDigits: 1}) + " sn" : "-";
