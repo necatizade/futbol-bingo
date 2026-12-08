@@ -294,7 +294,7 @@ textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(-
       <li>Deste bitmeden 16 kareyi doldurursan Bingo. Günün kartı herkes için aynıdır; Serbest modda istediğin kadar yeni oyun açabilirsin.</li>
       <li>Arkadaşlarla: oda kur, davet linkini paylaş. Odadaki herkes aynı kartı ve aynı desteyi oynar. Sıralamada önce Bingo yapanlar (en kısa sürede bitiren üstte), sonra en çok kare dolduranlar gelir; eşitlikte az hata yapan öndedir. Turunu bitirince Mesajlar'dan yazabilirsin; hâlâ oynayanların ekranında mesaj birkaç saniye görünüp kaybolur, oyunu etkilemez. Kimin yazdığı Mesajlar'da görünür; tur oynarken Mesajlar açılmaz.</li>
     </ul>
-    <p>Veri: 5 büyük lig ve Süper Lig kulüplerinde oynamış 570'i aşkın popüler oyuncunun kariyeri, 23 teknik direktörün kulüp görevleri; lig ve kupa şampiyonlukları 1985-86'dan (Premier Lig 1992-93'ten) 2025-26'ya, Dünya Kupası 2026 dahil. Aralık 2026 itibarıyla derlendi. Kulüp ve UEFA turnuva logoları: <a href="https://www.footylogos.com/">FootyLogos.com</a>; logolar ve kupa görselleri sahiplerine aittir.</p>
+    <p>Veri: 5 büyük lig ve Süper Lig kulüplerinde oynamış 690'ı aşkın popüler oyuncunun kariyeri, 23 teknik direktörün kulüp görevleri; lig ve kupa şampiyonlukları 1985-86'dan (Premier Lig 1992-93'ten) 2025-26'ya, Dünya Kupası 2026 dahil. Aralık 2026 itibarıyla derlendi. Kulüp ve UEFA turnuva logoları: <a href="https://www.footylogos.com/">FootyLogos.com</a>; logolar ve kupa görselleri sahiplerine aittir.</p>
     <div class="row"><button class="btn main" id="helpClose">Başla</button></div>
   </div>
 </div>
@@ -592,7 +592,7 @@ const NATIONS = {
   EC:["Ekvador","🇪🇨"], AM:["Ermenistan","🇦🇲"], MX:["Meksika","🇲🇽"], CA:["Kanada","🇨🇦"],
   GR:["Yunanistan","🇬🇷"], UZ:["Özbekistan","🇺🇿"], AL:["Arnavutluk","🇦🇱"], XK:["Kosova","🇽🇰"],
   TG:["Togo","🇹🇬"], MK:["Kuzey Makedonya","🇲🇰"], CD:["Kongo DC","🇨🇩"], ME:["Karadağ","🇲🇪"],
-  CH:["İsviçre","🇨🇭"], GN:["Gine","🇬🇳"], TD:["Çad","🇹🇩"], TN:["Tunus","🇹🇳"], IL:["İsrail","🇮🇱"], AO:["Angola","🇦🇴"]
+  CH:["İsviçre","🇨🇭"], GN:["Gine","🇬🇳"], TD:["Çad","🇹🇩"], TN:["Tunus","🇹🇳"], IL:["İsrail","🇮🇱"], AO:["Angola","🇦🇴"], SL:["Sierra Leone","🇸🇱"]
 };
 
 // Teknik direktörler: kulüp görevleri (milli takımlar dahil değil)
@@ -1009,7 +1009,7 @@ const PLAYERS = [
   ["Milan Baroš","CZ","F","LIV 2002-01 2005-08|AVL 2005-08 2007-01|OL 2007-01 2008-01|GS 2008-07 2013-01|ANT 2013-07 2014-07"],
   ["Emmanuel Eboué","CI","D","ARS 2005-01 2011-08|GS 2011-08 2015-01"],
   ["Kevin-Prince Boateng","GH","OS","HER 2005-07 2007-07|TOT 2007-07 2009-01|BVB 2009-01 2009-07|MIL 2010-08 2013-08|S04 2013-08 2016-01|MIL 2016-01 2016-07|SGE 2017-08 2018-08|SAS 2018-08 2019-01|FCB 2019-01 2019-07|FIO 2019-08 2020-01|BJK 2020-01 2020-07|HER 2021-07 2023-07"],
-  ["Ryan Babel","NL","F","AJA 2004-07 2007-07|LIV 2007-07 2011-01|TSG 2011-01 2012-08|AJA 2012-08 2013-07|KAS 2013-07 2014-08|DEP 2016-01 2016-07|BJK 2017-01 2019-01|FUL 2019-01 2019-07|GS 2019-07 2020-01|AJA 2020-01 2020-07|GS 2020-07 2021-07"],
+  ["Ryan Babel","NL","F","AJA 2004-07 2007-07|LIV 2007-07 2011-01|TSG 2011-01 2012-08|AJA 2012-08 2013-07|KAS 2013-07 2014-08|DEP 2016-01 2016-07|BJK 2017-01 2019-01|FUL 2019-01 2019-07|GS 2019-07 2020-01|AJA 2020-01 2020-07|GS 2020-07 2021-07|EYP 2022-07 2023-06"],
   ["Simão Sabrosa","PT","OS","SPO 1997-07 1999-07|FCB 1999-07 2001-07|BEN 2001-07 2007-07|ATM 2007-07 2010-01|BJK 2010-01 2012-07|ESP 2012-07 2013-07"],
   ["Emmanuel Adebayor","TG","F","MET 2001-07 2003-07|ASM 2003-07 2006-01|ARS 2006-01 2009-07|MCI 2009-07 2011-01|RMA 2011-01 2011-07|TOT 2011-08 2015-09|CRY 2016-01 2016-07|IBFK 2017-01 2019-07|KAY 2019-07 2020-01"],
   ["Ederson","BR","K","BEN 2015-07 2017-07|MCI 2017-07 2025-09|FB 2025-09"],
@@ -1243,7 +1243,127 @@ const PLAYERS = [
   ["Eljif Elmas","MK","OS","FB 2017-07 2019-07|NAP 2019-07 2024-01|RBL 2024-01 2025-01|TOR 2025-01 2025-06|NAP 2025-09 2026-06|ATA 2026-08"],
   ["Gianluca Scamacca","IT","F","SAS 2017-01 2018-01|CRE 2018-01 2018-06|GEN 2020-10 2021-06|SAS 2021-07 2022-07|WHU 2022-07 2023-08|ATA 2023-08"],
   ["Giacomo Raspadori","IT","F","SAS 2019-05 2022-08|NAP 2022-08 2025-08|ATM 2025-08 2026-01|ATA 2026-01"],
-  ["Nuno Tavares","PT","D","BEN 2019-08 2021-07|ARS 2021-07 2022-07|OM 2022-07 2023-06|LAZ 2024-07"]
+  ["Nuno Tavares","PT","D","BEN 2019-08 2021-07|ARS 2021-07 2022-07|OM 2022-07 2023-06|LAZ 2024-07"],
+  // ---- Aralık 2026 eklemesi F: her kare en az 15 oyuncu (Wikipedia; yalnız yıl verilen dönemlerde Temmuz varsayıldı)
+  ["Aatif Chahechouhe", "MA", "OS", "SIV 2012-07 2016-07|FB 2016-07 2019-07|RIZ 2019-07 2019-09|ANT 2019-09 2020-07|KAR 2020-08 2020-12|ANK 2021-07 2022-06"],
+  ["Ademola Lookman", "NG", "F", "EVE 2017-01 2018-01|RBL 2018-01 2018-06|EVE 2018-07 2019-07|RBL 2019-07 2020-09|FUL 2020-09 2021-06|LEI 2021-08 2022-06|ATA 2022-08 2026-02|ATM 2026-02"],
+  ["Arouna Koné", "CI", "F", "PSV 2005-07 2007-08|SEV 2007-08 2010-02|H96 2010-02 2010-06|SEV 2010-07 2011-07|LEV 2011-07 2012-08|EVE 2013-07 2017-07|SIV 2017-07 2022-06"],
+  ["Kevin Mirallas", "BE", "OS", "LIL 2004-07 2008-07|STE 2008-07 2010-06|OLY 2010-06 2012-08|EVE 2012-08 2018-01|OLY 2018-01 2018-06|FIO 2018-08 2019-06|GFK 2020-10 2021-07"],
+  ["Konrad Michalak", "PL", "OS", "ANK 2020-01 2020-06|RIZ 2020-08 2021-06|KON 2021-08 2023-09|EYP 2026-07"],
+  ["Olarenwaju Kayode", "NG", "F", "GFK 2019-07 2020-07|SIV 2020-08 2022-06|GEB 2023-07 2024-07"],
+  ["Deni Milošević", "BA", "OS", "KON 2016-06 2021-07|ANT 2021-07 2022-09|SAK 2022-09 2023-06|ANT 2023-07 2025-07"],
+  ["Theofanis Gekas", "GR", "F", "B04 2007-07 2009-02|B04 2009-06 2009-12|HER 2009-12 2010-06|SGE 2010-07 2012-01|SMS 2012-01 2012-07|LEV 2012-08 2012-11|KON 2013-09 2014-06|SIV 2016-12 2017-06"],
+  ["Obafemi Martins", "NG", "F", "INT 2001-07 2006-08|NEW 2006-08 2009-07|WOB 2009-07 2010-07|LEV 2012-09 2013-03"],
+  ["Aleksandar Mitrović", "RS", "F", "NEW 2015-07 2018-02|FUL 2018-02 2023-08|HIL 2023-08 2025-09"],
+  ["Loïs Openda", "BE", "F", "BRU 2018-08 2020-07|LEN 2022-07 2023-07|RBL 2023-07 2025-09|JUV 2025-09 2026-07|OL 2026-07"],
+  ["Ibrahima Konaté", "FR", "D", "RBL 2017-06 2021-07|LIV 2021-07 2026-06|RMA 2026-06"],
+  ["Faustino Asprilla", "CO", "F", "PAR 1992-07 1996-02|NEW 1996-02 1998-01|PAR 1998-01 1999-07"],
+  ["Marcelo Zalayeta", "UY", "F", "JUV 1997-07 1998-07|SEV 1999-07 2001-06|JUV 2001-07 2004-01|JUV 2004-07 2007-07|NAP 2007-07 2009-07|BLG 2009-07 2010-06|KAY 2010-07 2011-06"],
+  ["Dorukhan Toköz", "TR", "OS", "BJK 2018-06 2021-07|TS 2021-07 2023-06|ADS 2023-07 2024-07|EYP 2024-07 2025-07|KAY 2025-08"],
+  ["Kamil Grosicki", "PL", "OS", "SIV 2011-01 2014-01|REN 2014-01 2017-01|WBA 2020-01 2021-07"],
+  ["Jean Makoun", "CM", "OS", "LIL 2001-07 2008-07|OL 2008-07 2011-01|AVL 2011-01 2011-08|OLY 2011-08 2012-07|REN 2012-07 2015-07|ANT 2015-07 2017-07"],
+  ["Atınç Nukan", "TR", "D", "BJK 2010-07 2013-07|BJK 2014-07 2015-07|RBL 2015-07 2016-07|BJK 2016-07 2018-07|RBL 2018-07 2019-07|GOZ 2019-07 2024-07"],
+  ["Cheick Tioté", "CI", "OS", "NEW 2010-08 2017-02"],
+  ["Geremi", "CM", "OS", "GEB 1997-07 1999-07|RMA 1999-07 2002-07|MID 2002-07 2003-07|CHE 2003-07 2007-07|NEW 2007-07 2010-01|ANK 2010-01 2010-07"],
+  ["Sergej Barbarez", "BA", "F", "H96 1992-07 1993-07|UNB 1993-07 1996-07|BVB 1998-07 2000-07|HSV 2000-07 2006-05|B04 2006-05 2008-06"],
+  ["Youssef Ait Bennasser", "MA", "OS", "CAE 2017-07 2018-06|ASM 2018-07 2019-01|STE 2019-01 2019-06|BOR 2019-07 2020-07|ASM 2020-07 2021-07|SMS 2023-07 2025-07|KAY 2025-07 2026-07"],
+  ["Michael Eneramo", "NG", "F", "SIV 2011-07 2013-07|BJK 2013-07 2014-01|IBFK 2014-07 2015-07|SIV 2015-07 2016-07"],
+  ["Erdoğan Yeşilyurt", "TR", "OS", "SIV 2018-07 2023-07|ANT 2023-07"],
+  ["Abdelhamid Sabiri", "MA", "OS", "HUD 2017-08 2019-08|SAM 2022-01 2023-01|FIO 2023-01 2023-09|EYP 2026-07"],
+  ["Gianni Bruno", "BE", "F", "LIL 2011-07 2013-07|BAS 2013-07 2014-07|LOR 2014-07 2015-06|GNT 2021-07 2022-07|EYP 2023-07 2025-07"],
+  ["Ramazan Civelek", "TR", "OS", "FB 2015-07 2017-01|GFK 2017-01 2017-06|SAK 2017-07 2018-06|KAR 2018-07 2021-07|KAY 2021-07 2026-07|KAR 2026-07"],
+  ["Mateusz Łęgowski", "PL", "OS", "SAL 2023-08 2024-09|EYP 2025-09 2026-05"],
+  ["Olivier Ntcham", "CM", "OS", "GEN 2015-07 2017-06|OM 2021-02 2021-06|SWA 2021-09 2023-07|SMS 2023-08"],
+  ["Cherif Ndiaye", "SN", "F", "GOZ 2020-08 2022-07|ADS 2022-08 2023-06|SMS 2025-07 2026-07"],
+  ["Paweł Olkowski", "PL", "D", "KOE 2014-07 2018-07|BOL 2018-07 2019-07|GFK 2019-07 2022-05"],
+  ["Papy Djilobodji", "SN", "D", "NAN 2010-07 2015-08|CHE 2015-09 2016-01|SVW 2016-01 2016-06|SUN 2016-08 2017-08|GUI 2019-01 2019-07|GFK 2019-07 2023-01|KAS 2023-01 2023-06|GFK 2023-07 2024-07|KAR 2024-07 2025-07"],
+  ["Adam Buksa", "PL", "F", "LEN 2022-07 2023-07|ANT 2023-07 2024-07|UDI 2025-08 2026-08|MAL 2026-08"],
+  ["Emir Dilaver", "BA", "D", "RIZ 2020-08 2021-07"],
+  ["Dal Varešanović", "BA", "OS", "RIZ 2023-08 2025-09|GEB 2025-09"],
+  ["Toni Borevković", "HR", "D", "SMS 2025-07 2026-07"],
+  ["Kacper Kozłowski", "PL", "OS", "GFK 2024-07"],
+  ["Ibrahim Olawoyin", "NG", "OS", "RIZ 2023-07"],
+  ["Amir Hadžiahmetović", "BA", "OS", "KON 2016-02 2023-02|BJK 2023-02 2024-08|RIZ 2024-08 2025-02|BJK 2025-02 2025-09"],
+  ["Josip Ćalušić", "HR", "D", "KON 2024-07"],
+  ["Aleksandar Pešić", "RS", "F", "TFC 2014-07 2016-07|ATA 2016-07 2017-07|KAR 2021-07 2022-07|KAR 2026-07"],
+  ["Tanju Çolak", "TR", "F", "SMS 1982-07 1987-07|GS 1987-07 1991-07|FB 1991-07 1993-07"],
+  ["İlhan Mansız", "TR", "F", "GEB 1995-07 1996-07|SMS 1998-07 2001-07|BJK 2001-07 2004-01|HER 2004-08 2005-06|ANK 2005-07 2006-07"],
+  ["Bruno Guimarães", "BR", "OS", "OL 2020-01 2022-01|NEW 2022-01 2026-08|ARS 2026-08"],
+  ["Sandro Tonali", "IT", "OS", "BSC 2017-08 2020-09|MIL 2020-09 2023-07|NEW 2023-07 2026-07|TOT 2026-07"],
+  ["Dayot Upamecano", "FR", "D", "RBL 2017-01 2021-07|BAY 2021-07"],
+  ["Gökhan Ünal", "TR", "F", "GEB 1999-07 2001-01|KAY 2003-07 2008-07|TS 2008-07 2010-07|FB 2010-07 2011-01|IBFK 2011-01 2011-06|KAY 2011-08 2012-06"],
+  ["Mehmet Topuz", "TR", "OS", "KAY 2000-07 2009-07|FB 2009-07 2016-07"],
+  ["Umut Bulut", "TR", "F", "ANK 2001-07 2002-07|ANK 2003-07 2006-08|TS 2006-08 2011-06|TFC 2011-06 2012-06|GS 2012-06 2016-08|KAY 2016-08 2019-12|EYP 2021-06 2023-07"],
+  ["Hasan Ali Kaldırım", "TR", "D", "KAY 2010-07 2012-07|FB 2012-07 2020-07|IBFK 2020-07 2023-01|ANK 2023-01 2023-07|KAY 2023-07 2025-07|AMD 2025-07 2026-07"],
+  ["Ertuğrul Sağlam", "TR", "F", "GAZ 1986-07 1988-07|SMS 1988-07 1994-07|BJK 1994-07 2000-07|SMS 2000-07 2003-07"],
+  ["Günay Güvenç", "TR", "K", "BJK 2013-07 2016-07|GOZ 2016-07 2018-07|GFK 2018-07 2023-01|KAS 2023-01 2023-06|GS 2023-07"],
+  ["Halil Dervişoğlu", "TR", "F", "BRE 2020-01 2020-10|GS 2021-01 2021-06|GS 2021-09 2022-06|BRN 2022-07 2023-06|GS 2023-07 2024-02|HAT 2024-02 2024-06|GFK 2024-09 2025-06|RIZ 2025-07 2026-06"],
+  ["Jérémy Ménez", "FR", "F", "ASM 2006-06 2008-08|ROM 2008-08 2011-07|PSG 2011-07 2014-06|MIL 2014-06 2016-08|BOR 2016-08 2017-06|ANT 2017-06 2018-01|REG 2020-06 2023-07|BAR 2023-07 2024-03"],
+  ["Taylan Antalyalı", "TR", "OS", "GEB 2014-07 2016-02|GS 2019-07 2022-09|ANK 2022-09 2023-06|SMS 2023-07 2024-06|GS 2024-07 2024-09|RIZ 2025-07"],
+  ["Andrea Bertolacci", "IT", "OS", "ROM 2009-07 2010-01|LEC 2010-01 2012-06|GEN 2012-07 2015-06|MIL 2015-06 2017-07|GEN 2017-07 2018-06|MIL 2018-07 2019-07|SAM 2019-10 2020-06|KAR 2020-12 2022-01|KAY 2022-01 2022-12|KAR 2022-12 2023-07|CRE 2023-07 2023-12|KAR 2023-12 2024-06|CRE 2024-07 2025-07"],
+  ["Vágner Love", "BR", "F", "ASM 2016-01 2016-08|ALN 2016-08 2018-01|BJK 2018-01 2019-01"],
+  ["Joseph Yobo", "NG", "D", "EVE 2002-07 2010-08|FB 2010-08 2014-01|NOR 2014-01 2014-06"],
+  ["Yerry Mina", "CO", "D", "FCB 2018-01 2018-08|EVE 2018-08 2023-05|FIO 2023-08 2024-02|CAG 2024-02"],
+  ["Asmir Begović", "BA", "K", "STK 2010-02 2015-07|CHE 2015-07 2017-05|BOU 2017-05 2019-09|MIL 2020-01 2020-06|BOU 2020-07 2021-07|EVE 2021-07 2023-06|QPR 2023-07 2024-06|EVE 2024-08 2025-06|LEI 2025-07 2026-07"],
+  ["Jackson Martínez", "CO", "F", "POR 2012-07 2015-07|ATM 2015-07 2016-01"],
+  ["Luis Muriel", "CO", "F", "LEC 2011-08 2012-06|UDI 2012-07 2015-01|SAM 2015-01 2017-07|SEV 2017-07 2019-01|FIO 2019-01 2019-06|ATA 2019-06 2024-02"],
+  ["Mario Yepes", "CO", "D", "NAN 2002-07 2004-07|PSG 2004-07 2008-07|MIL 2010-07 2013-07|ATA 2013-07 2014-07"],
+  ["Fredy Guarín", "CO", "OS", "STE 2006-07 2008-07|POR 2008-07 2012-01|INT 2012-01 2016-02"],
+  ["Jhon Durán", "CO", "F", "AVL 2023-01 2025-01|NAS 2025-01 2025-07|FB 2025-07 2026-02|BEN 2026-07"],
+  ["André-Frank Zambo Anguissa", "CM", "OS", "OM 2015-07 2018-08|FUL 2018-08 2019-07|VIL 2019-07 2020-07|FUL 2020-07 2021-08|NAP 2021-08"],
+  ["Nicolas Nkoulou", "CM", "D", "ASM 2008-07 2011-07|OM 2011-07 2016-07|OL 2016-07 2017-08|TOR 2017-08 2021-07|WAT 2021-08 2022-07|GFK 2023-07 2024-07|AMD 2024-07 2025-01|SAK 2025-01 2025-06"],
+  ["Pierre Webó", "CM", "F", "LEG 2003-01 2003-06|OSA 2003-07 2007-07|MAL 2007-07 2011-08|IBFK 2011-08 2013-01|FB 2013-01 2015-07|GFK 2017-07 2018-07"],
+  ["Senad Lulić", "BA", "OS", "LAZ 2011-06 2021-07"],
+  ["Zvjezdan Misimović", "BA", "OS", "BAY 2002-07 2004-07|FCN 2007-07 2008-07|WOB 2008-07 2010-07|GS 2010-07 2011-07"],
+  ["Stefan Kießling", "DE", "F", "FCN 2003-07 2006-07|B04 2006-07 2018-06"],
+  ["Sonny Anderson", "BR", "F", "OM 1994-01 1994-07|ASM 1994-07 1997-07|FCB 1997-07 1999-07|OL 1999-07 2003-07|VIL 2003-07 2004-07"],
+  ["Serkan Aykut", "TR", "F", "SMS 1995-07 2000-07|GS 2000-07 2002-07|SMS 2002-07 2009-07"],
+  ["Ömer Bayram", "TR", "D", "KAY 2012-07 2016-06|GS 2018-08 2022-09|EYP 2022-09 2024-07|AMD 2024-07 2025-07|KAS 2026-07"],
+  ["Mehmet Yıldız", "TR", "F", "SIV 2001-07 2003-07|ANT 2003-07 2004-07|SIV 2005-07 2011-07|ANK 2015-07 2015-12"],
+  ["Kolo Touré", "CI", "D", "ARS 2002-02 2009-07|MCI 2009-07 2013-05|LIV 2013-07 2016-07"],
+  ["Édouard Mendy", "SN", "K", "REN 2019-08 2020-09|CHE 2020-09 2023-06"],
+  ["Siniša Mihajlović", "RS", "D", "ROM 1992-07 1994-07|SAM 1994-07 1998-07|LAZ 1998-07 2004-07|INT 2004-07 2006-06"],
+  ["Dejan Stanković", "RS", "OS", "LAZ 1998-07 2004-02|INT 2004-02 2013-07"],
+  ["Aleksandar Kolarov", "RS", "D", "LAZ 2007-07 2010-07|MCI 2010-07 2017-07|ROM 2017-07 2020-09|INT 2020-09 2022-06"],
+  ["Paolo Montero", "UY", "D", "ATA 1992-07 1996-07|JUV 1996-07 2005-07"],
+  ["Ronald Araújo", "UY", "D", "FCB 2019-10 2026-08|LIV 2026-08"],
+  ["José María Giménez", "UY", "D", "ATM 2013-07 2026-09|DEP 2026-09"],
+  ["Rodrigo Bentancur", "UY", "OS", "JUV 2017-07 2022-01|TOT 2022-01"],
+  ["Álvaro Recoba", "UY", "OS", "INT 1997-07 1999-01|INT 1999-07 2007-07|TOR 2007-07 2008-07"],
+  ["Rigobert Song", "CM", "D", "MET 1993-07 1998-07|SAL 1998-07 1999-01|LIV 1999-01 2000-11|WHU 2000-11 2001-11|KOE 2001-11 2002-06|LEN 2002-07 2004-07|GS 2004-07 2008-07|TS 2008-07 2010-07"],
+  ["Bryan Mbeumo", "CM", "OS", "BRE 2019-08 2025-07|MUN 2025-07"],
+  ["Eric Maxim Choupo-Moting", "CM", "F", "HSV 2007-07 2009-08|FCN 2009-08 2010-06|HSV 2010-07 2011-05|M05 2011-05 2014-07|S04 2014-07 2017-08|STK 2017-08 2018-08|PSG 2018-08 2020-10|BAY 2020-10 2024-07"],
+  ["Arkadiusz Milik", "PL", "F", "AJA 2014-07 2016-08|NAP 2016-08 2021-01|OM 2021-01 2022-08|JUV 2022-08"],
+  ["Jakub Błaszczykowski", "PL", "OS", "BVB 2007-07 2015-08|FIO 2015-08 2016-06|WOB 2016-08 2019-01"],
+  ["Jerzy Dudek", "PL", "K", "FEY 1996-07 2001-08|LIV 2001-08 2007-07|RMA 2007-07 2011-06"],
+  ["Hasan Salihamidžić", "BA", "OS", "HSV 1995-07 1998-07|BAY 1998-07 2007-06|JUV 2007-06 2011-06|WOB 2011-07 2012-06"],
+  ["Nwankwo Kanu", "NG", "F", "AJA 1993-07 1996-07|INT 1996-07 1999-02|ARS 1999-02 2004-07|WBA 2004-07 2006-07"],
+  ["Jay-Jay Okocha", "NG", "OS", "SGE 1992-07 1996-07|FB 1996-07 1998-07|PSG 1998-07 2002-07|BOL 2002-07 2006-07"],
+  ["Davor Šuker", "HR", "F", "SEV 1991-07 1996-07|RMA 1996-07 1999-07|ARS 1999-07 2000-07|WHU 2000-07 2001-07"],
+  ["Zvonimir Boban", "HR", "OS", "BAR 1991-07 1992-06|MIL 1992-07 2001-08|CEL 2001-08 2002-01"],
+  ["Robert Prosinečki", "HR", "OS", "RMA 1991-07 1994-07|FCB 1995-07 1996-12|SEV 1996-12 1997-07"],
+  ["Ivica Olić", "HR", "F", "HER 1998-07 2000-07|HSV 2007-07 2009-07|BAY 2009-07 2012-07|WOB 2012-07 2015-02|HSV 2015-02 2016-07"],
+  ["Dejan Lovren", "HR", "D", "OL 2010-01 2013-06|SOU 2013-06 2014-07|LIV 2014-07 2020-07|OL 2023-01 2024-09"],
+  ["Mehdi Benatia", "MA", "D", "LOR 2007-07 2008-06|CLE 2008-07 2010-07|UDI 2010-07 2013-07|ROM 2013-07 2014-08|BAY 2014-08 2016-07|JUV 2016-07 2019-01|KAR 2021-07 2021-12"],
+  ["Noussair Mazraoui", "MA", "D", "AJA 2017-07 2022-07|BAY 2022-07 2024-08|MUN 2024-08"],
+  ["Yassine Bounou", "MA", "K", "ZAR 2014-09 2016-06|SEV 2019-09 2023-08|HIL 2023-08"],
+  ["Niclas Füllkrug", "DE", "F", "SVW 2012-07 2013-08|FCN 2014-07 2016-07|H96 2016-07 2019-07|SVW 2019-07 2023-08|BVB 2023-08 2024-08|WHU 2024-08 2026-01|MIL 2026-01 2026-06|SVW 2026-08"],
+  ["Giovane Élber", "BR", "F", "VFB 1994-07 1997-07|BAY 1997-07 2003-07|OL 2003-07 2005-01|BMG 2005-01 2006-01"],
+  ["Djibril Cissé", "FR", "F", "AUX 1998-07 2004-07|LIV 2004-07 2006-08|OM 2006-08 2008-08|SUN 2008-08 2009-06|LAZ 2011-08 2012-01|QPR 2012-01 2013-01|BAS 2014-07 2015-06"],
+  ["Moussa Konaté", "SN", "F", "GEN 2013-08 2014-06|SIV 2022-01 2022-06"],
+  ["Steven Caulker", "SL", "D", "SWA 2011-07 2012-06|TOT 2012-07 2013-07|QPR 2014-07 2015-07|SOU 2015-07 2016-01|LIV 2016-01 2016-06|QPR 2016-07 2017-12|ALN 2019-01 2021-06|GFK 2021-08 2022-06|KAR 2022-08 2022-12"],
+  ["Marouane Fellaini", "BE", "OS", "EVE 2008-09 2013-09|MUN 2013-09 2019-02"],
+  ["Carlos Bacca", "CO", "F", "BRU 2012-01 2013-07|SEV 2013-07 2015-07|MIL 2015-07 2017-08|VIL 2017-08 2021-07"],
+  ["Iván Córdoba", "CO", "D", "INT 2000-01 2012-06"],
+  ["Brahim Díaz", "MA", "OS", "MCI 2016-07 2019-01|RMA 2019-01 2020-09|MIL 2020-09 2023-06|RMA 2023-07"],
+  ["Idrissa Gueye", "SN", "OS", "LIL 2010-07 2015-07|AVL 2015-07 2016-08|EVE 2016-08 2019-07|PSG 2019-07 2022-09|EVE 2022-09 2026-07"],
+  ["Salomon Kalou", "CI", "F", "FEY 2003-07 2006-05|CHE 2006-05 2012-07|LIL 2012-07 2014-08|HER 2014-08 2020-07"],
+  ["Franck Kessié", "CI", "OS", "ATA 2016-07 2017-07|MIL 2017-07 2022-06|FCB 2022-07 2023-08|ATA 2026-07"],
+  ["Artem Dovbyk", "UA", "F", "ROM 2024-08 2026-07|BLG 2026-07"],
+  ["Lenny Pintor", "FR", "OS", "OL 2018-07 2019-07|OL 2021-07 2022-07|STE 2022-07 2023-07|EYP 2026-07"],
+  ["Sylvain Wiltord", "FR", "OS", "REN 1991-07 1997-07|BOR 1997-07 2000-08|ARS 2000-08 2004-07|OL 2004-08 2007-07|REN 2007-08 2009-01|OM 2009-01 2009-05|REN 2009-06 2009-07|MET 2010-01 2010-06|NAN 2011-07 2012-06"],
+  ["Cody Gakpo", "NL", "F", "PSV 2018-02 2023-01|LIV 2023-01"],
+  ["Ryan Gravenberch", "NL", "OS", "AJA 2018-09 2022-06|BAY 2022-06 2023-09|LIV 2023-09"]
 ];
 
 
@@ -1283,11 +1403,11 @@ const HONOURS = {
   // Lig gol kralları (ortak gol krallığı dahil)
   scorer: {
     ENG:["Thierry Henry","Ruud van Nistelrooy","Didier Drogba","Cristiano Ronaldo","Nicolas Anelka","Dimitar Berbatov","Carlos Tevez","Robin van Persie","Luis Suárez","Sergio Agüero","Harry Kane","Mohamed Salah","Sadio Mané","Pierre-Emerick Aubameyang","Son Heung-min","Erling Haaland","Jamie Vardy","Alan Shearer","Michael Owen"],
-    ESP:["Ronaldo Nazário","Raúl","Samuel Eto'o","Ruud van Nistelrooy","Lionel Messi","Cristiano Ronaldo","Luis Suárez","Karim Benzema","Robert Lewandowski","Kylian Mbappé","Diego Forlán","Roy Makaay","Daniel Güiza","Christian Vieri"],
+    ESP:["Ronaldo Nazário","Raúl","Samuel Eto'o","Ruud van Nistelrooy","Lionel Messi","Cristiano Ronaldo","Luis Suárez","Karim Benzema","Robert Lewandowski","Kylian Mbappé","Diego Forlán","Roy Makaay","Daniel Güiza","Christian Vieri","Artem Dovbyk"],
     ITA:["Diego Maradona","Gabriel Batistuta","Andriy Shevchenko","Francesco Totti","Alessandro Del Piero","Zlatan Ibrahimović","Edinson Cavani","Ciro Immobile","Mauro Icardi","Gonzalo Higuaín","Edin Džeko","Cristiano Ronaldo","Victor Osimhen","Lautaro Martínez","Luca Toni","Filippo Inzaghi","Hernán Crespo","David Trezeguet","Christian Vieri"],
-    GER:["Edin Džeko","Mario Gómez","Robert Lewandowski","Pierre-Emerick Aubameyang","Christopher Nkunku","Harry Kane","Miroslav Klose","Luca Toni","Ailton","Klaas-Jan Huntelaar"],
-    FRA:["Karim Benzema","Olivier Giroud","Zlatan Ibrahimović","Alexandre Lacazette","Edinson Cavani","Kylian Mbappé","Ousmane Dembélé","Moussa Sow","Pauleta","André-Pierre Gignac","Mamadou Niang","Wissam Ben Yedder"],
-    TUR:["Burak Yılmaz","Alex de Souza","Mario Gómez","Demba Ba","Mauro Icardi","Victor Osimhen","Milan Baroš","Bafétimbi Gomis","Mbaye Diagne","Alexander Sørloth","Enner Valencia","Paul Onuachu","Eldor Shomurodov","Mário Jardel"]
+    GER:["Edin Džeko","Mario Gómez","Robert Lewandowski","Pierre-Emerick Aubameyang","Christopher Nkunku","Harry Kane","Miroslav Klose","Luca Toni","Ailton","Klaas-Jan Huntelaar","Theofanis Gekas","Sergej Barbarez","Stefan Kießling","Niclas Füllkrug","Giovane Élber"],
+    FRA:["Karim Benzema","Olivier Giroud","Zlatan Ibrahimović","Alexandre Lacazette","Edinson Cavani","Kylian Mbappé","Ousmane Dembélé","Moussa Sow","Pauleta","André-Pierre Gignac","Mamadou Niang","Wissam Ben Yedder","Sonny Anderson","Djibril Cissé","Sylvain Wiltord"],
+    TUR:["Burak Yılmaz","Alex de Souza","Mario Gómez","Demba Ba","Mauro Icardi","Victor Osimhen","Milan Baroš","Bafétimbi Gomis","Mbaye Diagne","Alexander Sørloth","Enner Valencia","Paul Onuachu","Eldor Shomurodov","Mário Jardel","Aatif Chahechouhe","Tanju Çolak","İlhan Mansız","Gökhan Ünal","Vágner Love","Serkan Aykut"]
   },
   // Elle düzeltmeler: kupada oynama hakkı yoktu / kadroda değildi
   fix: {"Ronaldo Nazário":{del:["k:ucl"]}, "Romelu Lukaku":{del:["k:ucl"]}, "Demba Ba":{del:["k:uel"]}, "Caner Erkin":{del:["l:ITA"]}}
@@ -1524,7 +1644,7 @@ const D = {CLUBS, LEAGUES, NATIONS, COACHES, PLAYERS, LEAGUE_FULL, HONOURS};
 const G = E.build(D);
 // Kayıtlı oyunlar oyuncu sıra numarası tutar: veri değişince eski kayıt geçersiz sayılır
 const VER = "3." + E.hashStr(JSON.stringify(D)), KEY = "futbolBingo2", TKEY = "futbolBingoTema";
-const BUILD = 202612071258; // yayın zamanı (odada eski sürüm uyarısı için)
+const BUILD = 202612082317; // yayın zamanı (odada eski sürüm uyarısı için)
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const POS = {K:"Kaleci",D:"Defans",OS:"Orta saha",F:"Forvet"};
