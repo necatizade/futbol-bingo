@@ -289,7 +289,7 @@ textarea.share{width:100%;font:15px/1.4 Barlow,sans-serif;border:2px solid var(-
       <li>Her destede 16 karenin her biri için ayrı bir oyuncu bulunur: pas geçmeden ve hata yapmadan her oyuncuyu uyduğu herhangi bir boş kareye koyarsan jokersiz Bingo yapabilirsin. Çoğu karede destede birden fazla uygun oyuncu olur.</li>
       <li>Yanlış kare hata sayılır ve oyuncu gider. Uygun kare yoksa ya da daha iyi bir oyuncu bekliyorsan pas geç.</li>
       <li>Puan: oyun sırasında her doğru kare +10. Bitişte puan yeniden hesaplanır: 1,2 × (70 × doğru + 30 × doğru × kalan süre oranı − 15 × hata). 16 kareyi doldurursan +200 Bingo bonusu; jokeri kullanmadan ya da hiç hata yapmadan doldurursan +300, ikisini birden yaparsan +400. Süre bütçesi destedeki oyuncu başına 10 saniyedir; ne kadar hızlı bitirirsen hız bonusu o kadar büyür.</li>
-      <li>Joker oyun başına bir kez: oyuncuyu uyduğu tüm boş karelere birden yerleştirir. Tanımadığın bir oyuncuda kullanmak için idealdir: oyuncu hiçbir boş kareye uymuyorsa joker harcanmaz, oyuncu pas geçilir ve joker sende kalır.</li>
+      <li>Joker oyun başına bir kez: oyuncuyu uyduğu tüm boş karelere birden yerleştirir. Uyduğu kare yoksa joker boşa gider.</li>
       <li>Butonların altındaki noktalar desteyi gösterir: yeşil doğru, kırmızı yanlış, gri pas, sarı joker.</li>
       <li>Deste bitmeden 16 kareyi doldurursan Bingo. Günün kartı herkes için aynıdır; Serbest modda istediğin kadar yeni oyun açabilirsin.</li>
       <li>Arkadaşlarla: oda kur, davet linkini paylaş. Odadaki herkes aynı kartı ve aynı desteyi oynar. Sıralamada önce Bingo yapanlar (en kısa sürede bitiren üstte), sonra en çok kare dolduranlar gelir; eşitlikte az hata yapan öndedir. Turunu bitirince Mesajlar'dan yazabilirsin; hâlâ oynayanların ekranında mesaj birkaç saniye görünüp kaybolur, oyunu etkilemez. Kimin yazdığı Mesajlar'da görünür; tur oynarken Mesajlar açılmaz.</li>
@@ -1618,6 +1618,8 @@ if (typeof module !== "undefined") module.exports = {CLUBS, LEAGUES, NATIONS, CO
   // ikinci bir uyan oyuncu eklenir (yerine, çıkınca hiçbir kareyi tek oyuncuya düşürmeyen bir ekstra çıkar).
   // Kesin kural değil: bazı kartlarda yine tek şanslı kare kalabilir.
   const SOFT_P = 0.85;
+  const SOLO_P = 0.5;  // çözüm oyuncularında tek kareye uyanların öne alındığı kart oranı
+  const MULTI_W = 2;   // birden fazla kareye uyan ekstra oyuncuların ağırlığı (1 = eşit)
   function softCover(G, cells, sol, extras, r) {
     const fitsC = (id, c) => G.players[id].tags.has(c);
     const covOf = (deck, c) => { let k = 0; for (const id of deck) if (fitsC(id, c)) k++; return k; };
@@ -1668,15 +1670,17 @@ if (typeof module !== "undefined") module.exports = {CLUBS, LEAGUES, NATIONS, CO
       ].map(c => c.id);
       // Bir oyuncunun bu karttaki karelerden kaçına uyduğu
       const fitN = id => { let n = 0; for (const c of chosen) if (G.players[id].tags.has(c)) n++; return n; };
-      // Çözüm: her kareye ayrı bir oyuncu; mümkünse yalnız o kareye uyan oyuncu
-      const sol = matchCells(chosen, G, r, null, p => fitN(p) === 1);
+      // Çözüm: her kareye ayrı bir oyuncu. Kartların yarısında yalnız o kareye uyan oyuncular öne alınır,
+      // diğer yarısında öncelik yok: destede birden fazla kareye uyan oyuncu artar (joker daha sık birden çok kare kapatır)
+      const sol = matchCells(chosen, G, r, null, r() < SOLO_P ? (p => fitN(p) === 1) : null);
       if (!sol) continue;
       // Deste: çözüm oyuncuları + en az bir kareye uyan ekstra oyuncular
       const deckSize = (DIFF[difficulty] || DIFF.normal).deck;
       const solSet = new Set(sol);
       const fits = G.players.filter(p => !solSet.has(p.id) && chosen.some(c => p.tags.has(c)));
-      // ekstralar: uyan oyuncular arasından tamamen eşit olasılıkla
-      const extras = shuffle(fits, r).slice(0, Math.max(0, deckSize - 16)).map(p => p.id);
+      // ekstralar: uyan oyuncular arasından; birden fazla kareye uyanlar biraz daha sık (joker daha sık işe yarasın)
+      const wx = new Map(fits.map(p => [p.id, fitN(p.id) >= 2 ? MULTI_W : 1]));
+      const extras = pickW(fits, Math.max(0, deckSize - 16), r, p => wx.get(p.id)).map(p => p.id);
       // Sağlamlık: oyuncu her kartı uyduğu herhangi bir boş kareye koysa bile bingo mümkün kalmalı
       if (!fixRobust(G, chosen, sol, extras, r)) continue;
       softCover(G, chosen, sol, extras, r);
@@ -1702,7 +1706,7 @@ const D = {CLUBS, LEAGUES, NATIONS, COACHES, PLAYERS, LEAGUE_FULL, HONOURS};
 const G = E.build(D);
 // Kayıtlı oyunlar oyuncu sıra numarası tutar: veri değişince eski kayıt geçersiz sayılır
 const VER = "3." + E.hashStr(JSON.stringify(D)), KEY = "futbolBingo2", TKEY = "futbolBingoTema";
-const BUILD = 202612220055; // yayın zamanı (odada eski sürüm uyarısı için)
+const BUILD = 202612220120; // yayın zamanı (odada eski sürüm uyarısı için)
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const POS = {K:"Kaleci",D:"Defans",OS:"Orta saha",F:"Forvet"};
@@ -2048,11 +2052,6 @@ function chatNotify(n, x) {
   CH.q.push({n, x}); if (CH.q.length > 3) CH.q.shift();
   if (!CH.showing) chatNext();
 }
-// Oyun içi kısa bilgi notu (sohbet bildirimiyle aynı yerde gösterilir, okunmamış sayısını artırmaz)
-function sysToast(n, x) {
-  CH.q.push({n, x}); if (CH.q.length > 3) CH.q.shift();
-  if (!CH.showing) chatNext();
-}
 function chatNext() {
   const el = $("chatToast");
   if (!CH.q.length) { CH.showing = false; return; }
@@ -2363,15 +2362,9 @@ function doPass() {
 function doJoker() {
   if (!turnActive() || !S.joker) return;
   const p = cur(), alt = fitsFree(p);
-  if (!alt.length) {
-    // Uyduğu boş kare yok: joker harcanmaz, oyuncu pas geçilir
-    S.pass++; S.stk = 0; advance("ps"); save(); render();
-    sysToast("Joker", "Bu oyuncu boş karelere uymuyor. Joker harcanmadı, oyuncu pas geçildi.");
-    return;
-  }
   S.joker--;
   alt.forEach(i => { S.filled[i] = p.id; S.jk[i] = 1; });
-  advance("jk"); save(); render();
+  advance(alt.length ? "jk" : "ps"); save(); render();
 }
 function doHint() {
   if (!FEAT.hint || !turnActive() || S.hintOn) return;
