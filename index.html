@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Futbol Bingo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111413'/><g fill='none' stroke='%23eef2ef' stroke-width='3' stroke-linejoin='round'><rect x='22' y='14' width='56' height='72' rx='4'/><path d='M22 50H78'/><rect x='37' y='14' width='26' height='7'/><rect x='37' y='79' width='26' height='7'/></g><g fill='%233d4542'><circle cx='43.67' cy='28' r='3.6'/><circle cx='56.33' cy='28' r='3.6'/><circle cx='56.33' cy='42.67' r='3.6'/><circle cx='43.67' cy='57.33' r='3.6'/><circle cx='43.67' cy='72' r='3.6'/><circle cx='56.33' cy='72' r='3.6'/></g><g fill='%23c3f27a'><circle cx='31' cy='28' r='5'/><circle cx='31' cy='42.67' r='5'/><circle cx='31' cy='57.33' r='5'/><circle cx='31' cy='72' r='5'/><circle cx='43.67' cy='42.67' r='5'/><circle cx='56.33' cy='57.33' r='5'/><circle cx='69' cy='28' r='5'/><circle cx='69' cy='42.67' r='5'/><circle cx='69' cy='57.33' r='5'/><circle cx='69' cy='72' r='5'/></g></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAFa0lEQVRYhb2XaWxUVRTHf/fNmynttKUbDEUKCCmUaYtsAQuG1AjYFiUlIChQA3yAhi0GhE/6yfhBFg2QYEkIRGQTEDAYlhYEExBQwtZ2KNS6gN0oXeh0nZn3rh9maGfoMC+mwj95yX3n/u85/3vvufedJ3gGsf1is5HiQxCTgQGA5VnOf4QLqAF5WQj2NtQ1nPHvFE8bkTZbf4vmOSDhrV4GDAkJ5zyqeUFLTU1dl4BIm62/WXNfATHsRQb3Q4VbNWe01NTUKQAWzXPgJQYHGK5q7v0AwrvnyqlnGVarlYKdBaSnp6HrOgDhfcIxh1lAyuBuhcDd6aK9ox0ARVEoLi5h+bLltLW1BaHLbNWbcD2RnZNDbW0teYvyumxbvtxCUWEhZ86cDRo/K+ttps+Ywbq16wLGzMzJ4cjRoz34Uoo81ZftPRAVFUVVVVWATdM0Vq9ZzcIFC4IKiEuIp7TUEWCrrKwkMjo6KB+YovqO2nNhjQ5jbv4Y2lpcbN70Bbb+id7UlcKb0+DNZSFBQu2jat5bMZaISAtHvr4ZyjVAomp0zj/4aDyzFqcD0NzYwfkjZYywp6Ajue+b7Yi0UQgE9++WMX1eMnkfTwTAbFGgPaQAi2ok0d2hdbc7NaSU6FIidR3pS0ap6aAoSClxd3bzO/3GPg+GAg5uu86ThnZanW4unihH1yX3ShzeXfAJKHeUIX3vF46Xo6gmIiItnN5fwqqVb/ROgKtD48SuOwE2KSX+B1H3O5a6Lin67q6R2y4oRoThqQnsKJrP5mOzibNFkJQcy/bTc/nq5Bxsg7zZHdU3mui+fQGIH2Bl87HZ7CicxzB7vKEAwxV4Z3E6g4bHAJCZm0xCYiRDRnodT58/koNbbzLk1aEgBPdKHWTmJjNiTH8A3l2SDjW9XIGSq5VICW6XhuO3WoqvVqPrEs2jU/prNZqm0VjfSFNDIx63h7vXa3G7NKSE4itVRu4RsQnxQe/VJUuXkvlmJr9cvkxkHHjc0OH09lljQNehvTm40z5RYDJDawNMnjKFixcusmf37qBcwy3wyvT/cENrU2B3eDQoip9dBNBDIqSA27du8XvdRdasz8Tj1vhk4Y+U3ajllcFJSCmpfPCQcVOT+HRXFkIRbFxVRNPjDj7bNxPVbGLr+gtYb1lDCjDMgbTXByIEmC0mRk2woZrNxMTFEhsXi0k1kToxEZOqoCiC1EmJjJpgw2wxIQSkZwzs3QoAnNxzh5Gv9aOl2cWF4+W4XS4e/vkXupRoHo3CQ2WMnZqEqgpO73PQ1uJi0rShWKMsnNxTTG72uN4J+MNRz4oZhwNsT5qedLVr/2lm7azvA/o3zD3R/ZId2r+hgLA+Kjl5dlqdLs4dvoeuS4QQCL8bUBGi6ypWFMH0+SmEW82c2ldq5N5YwPtrxjMnfwwAHpfOzz9UkGxPQeo69x1lACTbUxCKQrmjjMzc4az8fCoA0bHhoIf2b5iEalg3RbUoIIR3BRRTd9ukIIQAIVAtpi6+JczQPaqvbn9uTXBo6w08nTqtzk5u/VSHPSXFOysBaXa7lyS9jz0lhZvnq9kbc42IyDCOFtwkf1lGqPgu1fvTwODnMVqbO/lm4zUANm7aSGqqnYbH9UG5T0uyDes3GM7cJ7xKBS4BPYo8p9NJWlpqgM1kMrF923bDotQfSUlJPPz7QXABgksirl9clpTi9LN9ERERFOwsYPTo9N6V5bfvsGx5Pu3tPWszocgsARCTEF8kYFpwry8IkrON9fVZCoBHNS8AKl5i+ApPmGsRT49hS01NnVs1Z0hB0QsPLTnrVs0ZzirnYwjy1fTlRB4wBUj8n37Pq4FLQpHfNjxqCMjgfwFmCg5FomtUjwAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Futbol Bingo">
+<meta property="og:description" content="Necatizade Ligi: futbolcu bingo oyunu">
+<meta property="og:image" content="https://necatizade.github.io/futbol-bingo/icon-512.png">
+<meta name="theme-color" content="#111413">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,6 +43,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .icons{grid-area:i;display:flex;gap:8px;align-items:center}
 .top h1{margin:0;font:800 clamp(32px,6vw,44px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
 .top h1 small{display:block;font:600 16px/1.3 Barlow,sans-serif;color:var(--mute);letter-spacing:0}
+.top h1{display:flex;align-items:center;gap:clamp(10px,2.4vw,14px)}
+.logo{flex:none;display:block;width:clamp(42px,10vw,60px);height:auto}
+.top h1 span{flex:1 1 0;container-type:inline-size}
+/* başlık telefonda tek satıra sığsın: gerekirse yazı küçülür */
+.top h1 b{display:block;font:inherit;font-size:min(1em,17.5cqi);white-space:nowrap}
+.logo .lg-bg{fill:light-dark(#111413,#252b29)}.logo .lg-dim{fill:light-dark(#3d4542,#4a5350)}.logo .lg-on{fill:var(--lime)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:flex;background:var(--tile);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:9px 14px;border-radius:999px;min-height:40px;font-weight:600;color:var(--mute)}
@@ -45,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .round svg{width:20px;height:20px}
 </style>
 <header class="top">
-  <h1>Futbol Bingo<small>Necatizade Ligi</small></h1>
+  <h1><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect class="lg-bg" width="100" height="100" rx="24"/><g fill="none" stroke="#eef2ef" stroke-width="3" stroke-linejoin="round"><rect x="22" y="14" width="56" height="72" rx="4"/><path d="M22 50H78"/><rect x="37" y="14" width="26" height="7"/><rect x="37" y="79" width="26" height="7"/></g><g class="lg-dim"><circle cx="43.67" cy="28" r="3.6"/><circle cx="56.33" cy="28" r="3.6"/><circle cx="56.33" cy="42.67" r="3.6"/><circle cx="43.67" cy="57.33" r="3.6"/><circle cx="43.67" cy="72" r="3.6"/><circle cx="56.33" cy="72" r="3.6"/></g><g class="lg-on"><circle cx="31" cy="28" r="5"/><circle cx="31" cy="42.67" r="5"/><circle cx="31" cy="57.33" r="5"/><circle cx="31" cy="72" r="5"/><circle cx="43.67" cy="42.67" r="5"/><circle cx="56.33" cy="57.33" r="5"/><circle cx="69" cy="28" r="5"/><circle cx="69" cy="42.67" r="5"/><circle cx="69" cy="57.33" r="5"/><circle cx="69" cy="72" r="5"/></g></svg><span><b>Futbol Bingo</b><small>Necatizade Ligi</small></span></h1>
   <div class="ctl">
     <div class="seg" role="group" aria-label="Oyun modu">
       <button id="mDaily" aria-pressed="true">Günün kartı</button>
@@ -1706,7 +1719,7 @@ const D = {CLUBS, LEAGUES, NATIONS, COACHES, PLAYERS, LEAGUE_FULL, HONOURS};
 const G = E.build(D);
 // Kayıtlı oyunlar oyuncu sıra numarası tutar: veri değişince eski kayıt geçersiz sayılır
 const VER = "3." + E.hashStr(JSON.stringify(D)), KEY = "futbolBingo2", TKEY = "futbolBingoTema";
-const BUILD = 202612220120; // yayın zamanı (odada eski sürüm uyarısı için)
+const BUILD = 202612231953; // yayın zamanı (odada eski sürüm uyarısı için)
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const POS = {K:"Kaleci",D:"Defans",OS:"Orta saha",F:"Forvet"};
